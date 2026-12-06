@@ -21,10 +21,9 @@ Sisi *speaker/public servant* tampil berwibawa namun hangat; sisi
   warna aksen halaman — **tetap di dalam palet brand** (Lime untuk Stage,
   Lilac untuk Impact, Paper/Studio terang untuk Studio), bukan warna di
   luar guideline.
-- **Stage — Kinetic Typography & Audio Cue** — kutipan ikonik bergerak
-  mengikuti *scroll*; tombol "Dengarkan kutipan ini" memakai
-  *text-to-speech* browser (tanpa berkas audio palsu) dan muncul sebagai
-  *floating player* saat bagian ini dibaca.
+- **Stage — Kinetic Typography** — kutipan ikonik bergerak terus-menerus
+  dan kecepatannya mengikuti kecepatan *scroll* pengguna (loop animasi
+  dengan penguat velocity).
 - **Impact — Sticky Scrollytelling** — panel tahun/visual tetap di satu
   sisi sementara cerita pengabdian publik bergulir di sisi lain.
 - **Studio — Bento Grid** — kartu portofolio asimetris dengan animasi
