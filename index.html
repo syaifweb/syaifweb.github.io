@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" data-persona="diskusi">
+<html lang="id" data-persona="stage">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -52,15 +52,15 @@
         <h1 class="hero-title reveal" style="--i:1">
           Halo, saya <span class="wordmark-inline">Syaif</span>.<br>
           Seorang
-          <button type="button" class="persona-pill" id="personaPill" aria-label="Ganti peran persona. Gulir, geser, atau tekan tombol panah untuk mengganti kata dan tema warna." title="Gulir di sini untuk ganti peran">
-            <span class="pill-scroll-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            <span id="personaWord">pendengar &amp; teman diskusi</span>
+          <button type="button" class="persona-pill" id="personaPill" aria-label="Ganti peran persona. Klik atau tekan tombol panah untuk mengganti kata dan tema warna." title="Klik untuk ganti peran">
+            <span class="pill-scroll-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span id="personaWord">pembicara &amp; pendebat</span>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
-          <span class="pill-hint" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> gulir / geser di sini untuk ganti peran &amp; warna</span>
+          <span class="pill-hint" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 3v4.5h-4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> klik pill untuk ganti peran &amp; warna</span>
         </h1>
         <p class="hero-tagline reveal" style="--i:2">Memahami lebih dalam. <em>Berdampak lebih luas.</em></p>
-        <p class="hero-desc reveal" id="personaDesc" style="--i:3">Pendengar dan teman berdiskusi yang baik — membuka ruang untuk lebih dari satu sudut pandang, sebelum kita menyimpulkan bersama.</p>
+        <p class="hero-desc reveal" id="personaDesc" style="--i:3">Dari panggung debat nasional hingga forum diskusi — argumen yang jernih, disampaikan dengan berwibawa namun hangat.</p>
         <div class="hero-actions reveal" style="--i:4">
           <a class="btn btn-lime" href="#stage">Jelajahi panggung
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -78,14 +78,14 @@
       <aside class="deck reveal" style="--i:3" aria-label="Panel kontrol persona">
         <div class="deck-head">
           <span class="deck-label">Control Deck</span>
-          <span class="deck-hint">Klik · gulir · geser pill di hero</span>
+          <span class="deck-hint">Klik pill di hero atau tombol ini</span>
         </div>
         <div class="deck-roles" role="radiogroup" aria-label="Pilih peran">
-          <button type="button" class="deck-role is-active" data-set-persona="diskusi" role="radio" aria-checked="true">
+          <button type="button" class="deck-role" data-set-persona="diskusi" role="radio" aria-checked="false">
             <span class="role-dot dot-lime"></span>
             <span class="role-text"><strong>Teman diskusi</strong><small>Pendengar yang baik, ruang untuk semua perspektif</small></span>
           </button>
-          <button type="button" class="deck-role" data-set-persona="stage" role="radio" aria-checked="false">
+          <button type="button" class="deck-role is-active" data-set-persona="stage" role="radio" aria-checked="true">
             <span class="role-dot dot-lime"></span>
             <span class="role-text"><strong>Pembicara &amp; pendebat</strong><small>Stage — argumen jernih, dialog hangat</small></span>
           </button>
@@ -128,7 +128,7 @@
         <p class="sec-lead">Kacamata sosiologi bertemu pengalaman debat nasional: mendengar lebih dahulu, mengurai gagasan dengan jernih, lalu mengajak orang berpikir bersama — bukan menggurui.</p>
       </header>
 
-      <div class="kinetic reveal" id="kinetic" aria-label="Kutipan: Kadang, persoalan terasa rumit karena kita melihatnya dari satu sisi. Mari buka sudut pandang lain.">
+      <div class="kinetic reveal" id="kinetic" role="img" aria-label="Kutipan: Kadang, persoalan terasa rumit karena kita melihatnya dari satu sisi. Mari buka sudut pandang lain.">
         <div class="kinetic-scrub" id="kineticScrub">
           <div class="kinetic-track" id="kineticTrack" aria-hidden="true">
             <span class="kinetic-chunk">“Kadang, persoalan terasa rumit karena kita melihatnya dari satu sisi. Mari <em>buka sudut pandang lain.</em>”&nbsp;·&nbsp;</span>
@@ -143,7 +143,6 @@
           <h3>Pembicara Terbaik G-Sastrasia 2018</h3>
           <p>Debat Nasional G-Sastrasia di UNJ Jakarta — juga Juara I beregu pada kompetisi yang sama. Fondasi cara saya mendekati persoalan: konteks dulu, simpulan kemudian.</p>
           <ul class="stage-stats" aria-label="Capaian debat pilihan">
-            <li><strong>2018</strong><span>Pembicara Terbaik + Juara I beregu · G-Sastrasia, UNJ</span></li>
             <li><strong>2019</strong><span>Best Speaker · Debat Mahasiswa Nasional, UIN Sunan Ampel</span></li>
             <li><strong>2019</strong><span>Best Speaker + Juara I beregu · Pekan Budaya, UIN Sunan Kalijaga</span></li>
           </ul>
@@ -157,6 +156,14 @@
             <li><span>2021</span><div><strong>Studium Generale IPMAJU</strong><small>“Meretas Digitalisasi untuk Mengukir Prestasi”</small></div></li>
             <li><span>2019</span><div><strong>Best Speaker</strong><small>Debat Mahasiswa Nasional (UIN Sunan Ampel) &amp; Debat Ilmiah Pekan Budaya (UIN Sunan Kalijaga)</small></div></li>
           </ul>
+          <details class="more-box">
+            <summary>Lihat semua pengalaman bicara</summary>
+            <ul class="event-list">
+              <li><span>2021</span><div><strong>Pelatihan “Berkreasi melalui website”</strong><small>Skypress Labs School Kebayoran</small></div></li>
+              <li><span>2021</span><div><strong>Virtual Expo Nasional — “Mengenal Potensi Diri”</strong><small>Cakrawala Anak Negeri (CAN) Indonesia</small></div></li>
+              <li><span>2020</span><div><strong>Sayang Kamu Part III — “Santuy Siang Bareng Kopma UIN”</strong><small>Kopma UIN Sunan Kalijaga</small></div></li>
+            </ul>
+          </details>
         </article>
 
         <article class="card reveal" style="--i:3">
@@ -167,6 +174,13 @@
             <li><span>2019</span><div><strong>Juri</strong><small>Lomba Debat Pendidikan MPI Fair — UIN Sunan Kalijaga</small></div></li>
             <li><span>2018</span><div><strong>Panitia &amp; Pimpinan Sidang</strong><small>Rapat Anggota Tahunan Kopma UIN Suka</small></div></li>
           </ul>
+          <details class="more-box">
+            <summary>Lihat semua pengalaman juri &amp; moderator</summary>
+            <ul class="event-list">
+              <li><span>2019</span><div><strong>Moderator — Talkshow “Let's Talk Entrepreneur &amp; Teknopreneur”</strong><small>Mahasiswa Sosiologi UIN Sunan Kalijaga angkatan 2017</small></div></li>
+              <li><span>2018</span><div><strong>Panitia — The 2nd Panel Conference Jurnal Sosiologi Reflektif</strong><small>UIN Sunan Kalijaga</small></div></li>
+            </ul>
+          </details>
         </article>
       </div>
 
@@ -265,6 +279,11 @@
           <p class="card-tag">Media edukasi · @sosiografis</p>
           <h3>Sosiografis</h3>
           <p>Inisiatif media edukasi berbasis perspektif sosial. Fenomena sehari-hari dibaca dengan kacamata sosiologi, disampaikan dengan bahasa yang membumi.</p>
+          <dl class="case-rows">
+            <div><dt>Peran</dt><dd>Pengelola konten &amp; desain</dd></div>
+            <div><dt>Hasil</dt><dd>Ruang konten edukasi tentang fenomena sehari-hari bagi audiens muda</dd></div>
+            <div><dt>Akses</dt><dd><a class="case-link" href="https://www.instagram.com/sosiografis" target="_blank" rel="noopener">@sosiografis di Instagram</a></dd></div>
+          </dl>
           <p class="status status-active"><span></span>Aktif</p>
         </article>
 
@@ -274,6 +293,10 @@
           <p class="card-tag">Desain grafis · 2020–2021</p>
           <h3>Graphic Designer — PT TBK Group</h3>
           <p>Pengalaman profesional desain grafis dua dimensi dan animasi — fondasi visual yang menopang karya studio ini.</p>
+          <dl class="case-rows">
+            <div><dt>Peran</dt><dd>Graphic designer (2020–2021)</dd></div>
+            <div><dt>Hasil</dt><dd>Materi visual dua dimensi &amp; animasi untuk kebutuhan perusahaan</dd></div>
+          </dl>
         </article>
 
         <!-- Ioforia -->
@@ -307,6 +330,9 @@
           <p class="card-tag">Microblog Instagram</p>
           <h3>Sosiolog Amatir</h3>
           <p>Ruang microblog untuk membaca fenomena dengan cara yang ringan dan terbuka.</p>
+          <dl class="case-rows">
+            <div><dt>Akses</dt><dd><a class="case-link" href="https://www.instagram.com/sosiologamatir_" target="_blank" rel="noopener">@sosiologamatir_ di Instagram</a></dd></div>
+          </dl>
           <p class="status status-archive"><span></span>Sedang rebranding</p>
         </article>
 
@@ -315,11 +341,12 @@
           <p class="card-tag">Indikator penguasaan</p>
           <h3 class="skills-title">Kotak perkakas</h3>
           <div class="skills">
-            <div class="skill"><span>Public speaking &amp; debat</span><div class="bar"><i data-w="88"></i></div><b>88%</b></div>
-            <div class="skill"><span>Komunikasi</span><div class="bar"><i data-w="80"></i></div><b>80%</b></div>
-            <div class="skill"><span>Desain grafis 2D &amp; animasi</span><div class="bar"><i data-w="80"></i></div><b>80%</b></div>
-            <div class="skill"><span>Berpikir kritis &amp; analitis</span><div class="bar"><i data-w="75"></i></div><b>75%</b></div>
-            <div class="skill"><span>Pengembangan web</span><div class="bar"><i data-w="45"></i></div><b>45%</b></div>
+            <div class="skill"><span>Public speaking &amp; debat</span><span class="skill-level">Sangat baik</span></div>
+            <div class="skill"><span>Komunikasi</span><span class="skill-level">Sangat baik</span></div>
+            <div class="skill"><span>Desain grafis 2D &amp; animasi</span><span class="skill-level">Sangat baik</span></div>
+            <div class="skill"><span>Berpikir kritis</span><span class="skill-level">Baik</span></div>
+            <div class="skill"><span>Berpikir analitis</span><span class="skill-level">Baik</span></div>
+            <div class="skill"><span>Pengembangan web</span><span class="skill-level">Dasar–menengah</span></div>
           </div>
           <p class="fineprint">Pengembangan web berada pada level dasar–menengah dan terus diasah — situs ini salah satunya.</p>
         </article>
@@ -345,15 +372,20 @@
         <h2>Tidak semua hal harus dilihat<br>dari <em>satu sisi.</em></h2>
         <p class="sec-lead">Buka ruang untuk perspektif lain. Pahami sebelum menyimpulkan.</p>
         <blockquote class="motto">“Kunci hidup bahagia adalah tidak bergantung pada satu cara.”<cite>— Motto hidup</cite></blockquote>
+        <!-- Slot potret: ganti isi figure ini dengan <img src="foto.jpg" alt="Potret Syaifuddin Sholeh Ts"> bila foto siap. -->
+        <figure class="photo-slot" aria-label="Potret Syaifuddin Sholeh Ts">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 21c1.2-3.8 4.2-5.5 8-5.5s6.8 1.7 8 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <figcaption>Potret profil</figcaption>
+        </figure>
       </div>
       <div class="reveal" style="--i:1">
         <p class="body-text">Syaifuddin Sholeh Ts adalah lulusan Sosiologi UIN Sunan Kalijaga dengan pengalaman dalam komunikasi publik, debat, desain grafis, dan pelayanan publik. Melalui perspektif sosial dan pendekatan kreatif, ia mengajak audiens memahami persoalan dari beragam sudut pandang.</p>
         <p class="body-text">Pengalamannya sebagai pembicara, moderator, dan juri debat menjadi landasan untuk membangun percakapan yang jernih, terbuka, dan bermakna — untuk mahasiswa dan profesional muda yang ingin bertumbuh, serta komunitas dan institusi pendidikan yang membuka forum diskusi.</p>
         <ul class="pillar-list" aria-label="Pilar konten">
-          <li><b>40%</b><span><strong>Perspektif sosial</strong> — fenomena sehari-hari, konteks manusia</span></li>
-          <li><b>30%</b><span><strong>Komunikasi</strong> — argumentasi, mendengar, dialog beretika</span></li>
-          <li><b>20%</b><span><strong>Kreativitas digital</strong> — mengubah gagasan menjadi karya</span></li>
-          <li><b>10%</b><span><strong>Refleksi pelayanan</strong> — pembelajaran umum, tanpa data internal</span></li>
+          <li><b>01</b><span><strong>Perspektif sosial</strong> — fenomena sehari-hari, konteks manusia</span></li>
+          <li><b>02</b><span><strong>Komunikasi</strong> — argumentasi, mendengar, dialog beretika</span></li>
+          <li><b>03</b><span><strong>Kreativitas digital</strong> — mengubah gagasan menjadi karya</span></li>
+          <li><b>04</b><span><strong>Refleksi pelayanan</strong> — pembelajaran umum, tanpa data internal</span></li>
         </ul>
       </div>
     </div>
@@ -367,9 +399,10 @@
         <circle cx="49" cy="47" r="3.6" fill="currentColor"/>
       </svg>
       <h2>Mari buka <em>sudut pandang</em> lain.</h2>
-      <p>Untuk undangan sebagai pembicara, moderator, atau juri — dan untuk sekadar bertukar perspektif — sampaikan lewat Instagram.</p>
+      <p>Mari bekerja sama. Saya terbuka untuk undangan sebagai pembicara, moderator, juri, atau diskusi lintas perspektif — sampaikan lewat Instagram.</p>
       <div class="connect-actions">
         <a class="btn btn-lime" href="https://www.instagram.com/syaifuddinsholehts" target="_blank" rel="noopener">@syaifuddinsholehts di Instagram</a>
+        <a class="btn btn-ghost-light" href="profil.html" target="_blank" rel="noopener">Unduh profil satu halaman</a>
         <a class="btn btn-ghost-light" href="#atas">Kembali ke atas</a>
       </div>
     </div>
@@ -414,6 +447,7 @@
   </button>
 </nav>
 
+<p class="sr-only" aria-live="polite" id="liveRegion"></p>
 <script src="script.js"></script>
 </body>
 </html>
