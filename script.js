@@ -1,12 +1,13 @@
 /* syaif. — Interactive Stage & Control Deck
-   Persona pill · magnetic dock · kinetic type · sticky impact · bento tilt */
+   Persona pill (klik / gulir / geser / panah) · magnetic dock (spring physics)
+   kinetic type (scroll-velocity) · sticky impact · bento spring + 3D tilt */
 (function () {
   "use strict";
   const html = document.documentElement;
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const finePointer = window.matchMedia("(pointer: fine)").matches;
 
-  /* ---------- Persona (Role-Switcher) ---------- */
+  /* ================= Persona (Role-Switcher) ================= */
   const PERSONAS = {
     diskusi: {
       word: "pendengar & teman diskusi",
@@ -32,8 +33,9 @@
   const pillWord = document.getElementById("personaWord");
   const personaDesc = document.getElementById("personaDesc");
   const deckRoles = document.querySelectorAll("[data-set-persona]");
+  const deck = document.querySelector(".deck");
 
-  function setPersona(key, opts) {
+  function setPersona(key) {
     if (!PERSONAS[key]) return;
     persona = key;
     html.dataset.persona = key;
@@ -42,9 +44,7 @@
       personaDesc.textContent = PERSONAS[key].desc;
       if (!reduced) { personaDesc.classList.remove("swap"); void personaDesc.offsetWidth; personaDesc.classList.add("swap"); }
     }
-    if (pill && !reduced && (!opts || !opts.quiet)) {
-      pill.classList.remove("swap"); void pill.offsetWidth; pill.classList.add("swap");
-    }
+    if (pill && !reduced) { pill.classList.remove("swap"); void pill.offsetWidth; pill.classList.add("swap"); }
     deckRoles.forEach(function (b) {
       const on = b.dataset.setPersona === key;
       b.classList.toggle("is-active", on);
@@ -55,73 +55,166 @@
     const i = ORDER.indexOf(persona);
     setPersona(ORDER[(i + dir + ORDER.length) % ORDER.length]);
   }
+
   if (pill) {
-    pill.addEventListener("click", function () { cyclePersona(1); });
-    pill.addEventListener("wheel", function (e) {
+    /* Klik / tap (diabaikan bila baru selesai drag) */
+    pill.addEventListener("click", function () {
+      if (dragMoved) { dragMoved = false; return; }
+      cyclePersona(1);
+    });
+
+    /* Gulir (mouse wheel / trackpad) tepat di atas pill — akumulasi delta, lalu ganti */
+    let wheelAcc = 0, wheelTimer = null;
+    function onWheel(e) {
       e.preventDefault();
-      cyclePersona(e.deltaY > 0 ? 1 : -1);
-    }, { passive: false });
+      wheelAcc += e.deltaY;
+      if (Math.abs(wheelAcc) >= 24) {
+        cyclePersona(wheelAcc > 0 ? 1 : -1);
+        wheelAcc = 0;
+      }
+      clearTimeout(wheelTimer);
+      wheelTimer = setTimeout(function () { wheelAcc = 0; }, 180);
+    }
+    pill.addEventListener("wheel", onWheel, { passive: false });
+    /* Sengaja tidak memasang wheel di seluruh Control Deck — agar gulir halaman tidak terjebak di hero. */
+
+    /* Geser / drag vertikal (sentuh & mouse) pada pill */
+    let dragY = null, dragMoved = false;
+    pill.addEventListener("pointerdown", function (e) {
+      dragY = e.clientY; dragMoved = false;
+      try { pill.setPointerCapture(e.pointerId); } catch (err) {}
+    });
+    pill.addEventListener("pointermove", function (e) {
+      if (dragY === null) return;
+      const dy = e.clientY - dragY;
+      if (Math.abs(dy) >= 34) {
+        cyclePersona(dy < 0 ? 1 : -1); /* geser ke atas = peran berikutnya */
+        dragY = e.clientY; dragMoved = true;
+      }
+    });
+    ["pointerup", "pointercancel"].forEach(function (ev) {
+      pill.addEventListener(ev, function () { dragY = null; });
+    });
+    /* Keyboard: panah atas/bawah saat pill fokus */
+    pill.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowDown" || e.key === "ArrowRight") { e.preventDefault(); cyclePersona(1); }
+      if (e.key === "ArrowUp" || e.key === "ArrowLeft") { e.preventDefault(); cyclePersona(-1); }
+    });
   }
   deckRoles.forEach(function (b) {
     b.addEventListener("click", function () { setPersona(b.dataset.setPersona); });
   });
 
-  /* ---------- Reveal on scroll (staggered spring) ---------- */
-  const revealIO = new IntersectionObserver(function (entries) {
-    entries.forEach(function (en) {
-      if (en.isIntersecting) { en.target.classList.add("in"); revealIO.unobserve(en.target); }
+  /* ================= Reveal (IO + fallback pemeriksa posisi) ================= */
+  const revealEls = document.querySelectorAll(".reveal");
+  function revealNow(el) { el.classList.add("in"); }
+  if ("IntersectionObserver" in window) {
+    const revealIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { revealNow(en.target); revealIO.unobserve(en.target); }
+      });
+    }, { threshold: 0.08, rootMargin: "0px 0px -4% 0px" });
+    revealEls.forEach(function (el) { revealIO.observe(el); });
+  } else {
+    revealEls.forEach(revealNow);
+  }
+  /* Jaring pengaman: periksa posisi tiap 350ms — tidak ada elemen yang tertinggal opacity:0 */
+  const revealSafety = setInterval(function () {
+    let pending = false;
+    revealEls.forEach(function (el) {
+      if (el.classList.contains("in")) return;
+      const r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight * 0.96 && r.bottom > 0) revealNow(el);
+      else pending = true;
     });
-  }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
-  document.querySelectorAll(".reveal").forEach(function (el) { revealIO.observe(el); });
+    if (!pending) clearInterval(revealSafety);
+  }, 350);
+  setTimeout(function () { clearInterval(revealSafety); }, 30000);
 
-  /* ---------- Skill bars ---------- */
-  const skillIO = new IntersectionObserver(function (entries) {
-    entries.forEach(function (en) {
-      if (en.isIntersecting) {
-        en.target.querySelectorAll(".bar i").forEach(function (bar) {
-          bar.style.width = bar.dataset.w + "%";
-        });
-        skillIO.unobserve(en.target);
-      }
-    });
-  }, { threshold: 0.3 });
-  document.querySelectorAll(".skills").forEach(function (el) { skillIO.observe(el); });
+  /* ================= Skill bars ================= */
+  const skillsEl = document.querySelector(".skills");
+  if (skillsEl) {
+    const fillSkills = function () {
+      skillsEl.querySelectorAll(".bar i").forEach(function (bar) { bar.style.width = bar.dataset.w + "%"; });
+    };
+    if ("IntersectionObserver" in window) {
+      const sIO = new IntersectionObserver(function (es) {
+        es.forEach(function (en) { if (en.isIntersecting) { fillSkills(); sIO.disconnect(); } });
+      }, { threshold: 0.25 });
+      sIO.observe(skillsEl);
+    } else fillSkills();
+    setTimeout(fillSkills, 4000); /* fallback */
+  }
 
-  /* ---------- Header state + progress ---------- */
+  /* ================= Header, progress & scroll velocity ================= */
   const header = document.getElementById("siteHeader");
   const progressBar = document.getElementById("progressBar");
   const hero = document.getElementById("hero");
-  function onScrollHeader() {
+  let lastY = window.scrollY, scrollVel = 0;
+  function onScrollFrame() {
     const y = window.scrollY;
+    scrollVel = y - lastY;
+    lastY = y;
     const heroBottom = hero ? hero.offsetTop + hero.offsetHeight - 90 : 400;
     header.classList.toggle("is-scrolled", y > heroBottom);
     const max = document.documentElement.scrollHeight - window.innerHeight;
     progressBar.style.width = (max > 0 ? (y / max) * 100 : 0) + "%";
   }
+  window.addEventListener("scroll", function () {
+    requestAnimationFrame(onScrollFrame);
+  }, { passive: true });
+  onScrollFrame();
 
-  /* ---------- Kinetic marquee (scroll-velocity aware) ---------- */
+  /* ================= Marquee atas + Kinetic Stage (loop rAF) ================= */
+  function measureChunk(track) {
+    return track && track.children[0] ? track.children[0].offsetWidth : 0;
+  }
   const marqueeTrack = document.getElementById("marqueeTrack");
-  let mqOffset = 0, mqHalf = 0, lastY = window.scrollY, velocity = 0;
-  function measureMarquee() {
-    if (marqueeTrack && marqueeTrack.children[0]) mqHalf = marqueeTrack.children[0].offsetWidth;
-  }
-  measureMarquee();
-  window.addEventListener("resize", measureMarquee);
-
-  /* ---------- Stage kinetic typography (scroll-linked) ---------- */
-  const kinetic = document.querySelector(".kinetic");
   const kineticTrack = document.getElementById("kineticTrack");
-  function updateKinetic() {
-    if (!kinetic || !kineticTrack || reduced) return;
-    const r = kinetic.getBoundingClientRect();
-    const vh = window.innerHeight;
-    const progress = (vh - r.top) / (vh + r.height); // 0 → 1 through viewport
-    const clamped = Math.max(0, Math.min(1, progress));
-    const shift = clamped * Math.min(340, kineticTrack.scrollWidth * 0.22);
-    kineticTrack.style.transform = "translateX(" + (-shift) + "px)";
+  const kineticSection = document.getElementById("kinetic");
+  let mqHalf = measureChunk(marqueeTrack);
+  let kinHalf = measureChunk(kineticTrack);
+  let mqOffset = 0, kinOffset = 0;
+
+  function measureAll() {
+    mqHalf = measureChunk(marqueeTrack);
+    kinHalf = measureChunk(kineticTrack);
+  }
+  window.addEventListener("resize", measureAll);
+  window.addEventListener("load", measureAll);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureAll);
+  measureAll();
+
+  function wrapOffset(off, half) {
+    if (half <= 0) return off;
+    while (off <= -half) off += half;
+    while (off > 0) off -= half;
+    return off;
+  }
+  if (!reduced) {
+    (function loop() {
+      /* kecepatan mengikuti kecepatan scroll pengguna (dengan peluruhan) */
+      const boost = Math.max(-2.2, Math.min(7, scrollVel * 0.09));
+      scrollVel *= 0.88;
+
+      if (marqueeTrack && mqHalf > 0) {
+        mqOffset = wrapOffset(mqOffset - (0.55 + boost * 0.55), mqHalf);
+        marqueeTrack.style.transform = "translateX(" + mqOffset + "px)";
+      }
+      /* Kinetic: hanya digerakkan saat Stage mendekati viewport (hemat baterai) */
+      if (kineticTrack && kinHalf > 0 && kineticSection) {
+        const r = kineticSection.getBoundingClientRect();
+        const near = r.bottom > -window.innerHeight && r.top < window.innerHeight * 2;
+        if (near) {
+          kinOffset = wrapOffset(kinOffset - (0.9 + boost), kinHalf);
+          kineticTrack.style.transform = "translateX(" + kinOffset + "px)";
+        }
+      }
+      requestAnimationFrame(loop);
+    })();
   }
 
-  /* ---------- Impact sticky scrollytelling ---------- */
+  /* ================= Impact sticky scrollytelling ================= */
   const impactPanel = document.getElementById("impactPanel");
   const impactYear = document.getElementById("impactYear");
   const impactTitle = document.getElementById("impactTitle");
@@ -137,139 +230,110 @@
     const idx = Array.prototype.indexOf.call(steps, step);
     impactDots.forEach(function (d, i) { d.classList.toggle("is-on", i === idx); });
   }
-  const stepIO = new IntersectionObserver(function (entries) {
-    entries.forEach(function (en) { if (en.isIntersecting) setImpact(en.target); });
-  }, { threshold: 0.45, rootMargin: "-15% 0px -15% 0px" });
-  steps.forEach(function (s) { stepIO.observe(s); });
-
-  /* ---------- Scroll loop: header, velocity, marquee, kinetic ---------- */
-  let ticking = false;
-  function onScroll() {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(function () {
-      const y = window.scrollY;
-      velocity = y - lastY;
-      lastY = y;
-      onScrollHeader();
-      updateKinetic();
-      ticking = false;
-    });
+  if ("IntersectionObserver" in window) {
+    const stepIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) setImpact(en.target); });
+    }, { threshold: 0.35, rootMargin: "-12% 0px -12% 0px" });
+    steps.forEach(function (s) { stepIO.observe(s); });
   }
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScrollHeader();
 
-  if (!reduced && marqueeTrack) {
-    (function marqueeLoop() {
-      velocity *= 0.92; // decay
-      const speed = 0.55 + Math.min(Math.abs(velocity), 60) * 0.045;
-      mqOffset -= speed;
-      if (mqHalf > 0 && mqOffset <= -mqHalf) mqOffset += mqHalf;
-      if (mqHalf > 0 && mqOffset > 0) mqOffset -= mqHalf;
-      marqueeTrack.style.transform = "translateX(" + mqOffset + "px)";
-      requestAnimationFrame(marqueeLoop);
+  /* ================= Dock — spring physics sungguhan ================= */
+  const dock = document.getElementById("dock");
+  const dockItems = dock ? Array.prototype.slice.call(dock.querySelectorAll(".dock-item")) : [];
+  const dockState = dockItems.map(function () { return { x: 1, v: 0, target: 1 }; });
+  let mouseX = -9999, mouseY = -9999, mouseInside = false;
+
+  if (dock && !reduced) {
+    window.addEventListener("mousemove", function (e) {
+      mouseX = e.clientX; mouseY = e.clientY; mouseInside = true;
+    }, { passive: true });
+    document.addEventListener("mouseleave", function () { mouseInside = false; });
+
+    (function dockLoop() {
+      const dr = dock.getBoundingClientRect();
+      const nearDock = mouseInside && mouseY > dr.top - 90 && mouseY < dr.bottom + 40 &&
+                       mouseX > dr.left - 90 && mouseX < dr.right + 90;
+      dockItems.forEach(function (item, i) {
+        const st = dockState[i];
+        let target = 1;
+        if (nearDock) {
+          const r = item.getBoundingClientRect();
+          const cx = r.left + r.width / 2;
+          const dist = Math.abs(mouseX - cx);
+          const range = 120;
+          const t = Math.max(0, 1 - dist / range);
+          target = 1 + t * t * 0.45; /* puncak ~1.45x */
+        }
+        target = Math.max(target, st.focusTarget || 1);
+        /* Integrator pegas: akselerasi menuju target + redaman = pantulan membal */
+        st.v += (target - st.x) * 0.16;
+        st.v *= 0.64;
+        st.x += st.v;
+        const lift = (st.x - 1) * 30;
+        item.style.transform = "scale(" + st.x.toFixed(4) + ") translateY(" + (-lift).toFixed(2) + "px)";
+      });
+      requestAnimationFrame(dockLoop);
     })();
   }
 
-  /* ---------- Dock: magnetic magnification + active section ---------- */
-  const dock = document.getElementById("dock");
-  const dockItems = dock ? dock.querySelectorAll(".dock-item") : [];
-  if (dock && finePointer && !reduced) {
-    dock.addEventListener("mousemove", function (e) {
-      dockItems.forEach(function (item) {
-        const r = item.getBoundingClientRect();
-        const cx = r.left + r.width / 2;
-        const dist = Math.abs(e.clientX - cx);
-        const range = 110;
-        const t = Math.max(0, 1 - dist / range);
-        const scale = 1 + t * t * 0.42;
-        const lift = t * t * 12;
-        item.style.transform = "scale(" + scale + ") translateY(" + (-lift) + "px)";
-      });
-    });
-    dock.addEventListener("mouseleave", function () {
-      dockItems.forEach(function (item) { item.style.transform = ""; });
-    });
-  }
-  dockItems.forEach(function (item) {
+  /* Fokus keyboard: ikon yang difokuskan ikut membesar */
+  dockItems.forEach(function (item, i) {
+    item.addEventListener("focus", function () { dockState[i].focusTarget = 1.3; });
+    item.addEventListener("blur", function () { dockState[i].focusTarget = 1; });
     item.addEventListener("click", function () {
       const target = document.getElementById(item.dataset.target);
       if (target) target.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
       if (item.dataset.personaLink) setPersona(item.dataset.personaLink);
     });
   });
-  const dockIO = new IntersectionObserver(function (entries) {
-    entries.forEach(function (en) {
-      if (en.isIntersecting) {
-        dockItems.forEach(function (item) {
-          item.classList.toggle("is-active", item.dataset.target === en.target.id);
-        });
-      }
-    });
-  }, { rootMargin: "-40% 0px -45% 0px" });
-  ["stage", "impact", "studio", "connect"].forEach(function (id) {
-    const el = document.getElementById(id);
-    if (el) dockIO.observe(el);
-  });
-
-  /* ---------- Bento 3D tilt ---------- */
-  if (finePointer && !reduced) {
-    document.querySelectorAll(".tilt").forEach(function (card) {
-      card.addEventListener("mousemove", function (e) {
-        const r = card.getBoundingClientRect();
-        const px = (e.clientX - r.left) / r.width - 0.5;
-        const py = (e.clientY - r.top) / r.height - 0.5;
-        card.style.transform = "perspective(900px) rotateY(" + (px * 9) + "deg) rotateX(" + (-py * 9) + "deg) translateY(-3px)";
-      });
-      card.addEventListener("mouseleave", function () { card.style.transform = ""; });
-    });
-  }
-
-  /* ---------- Listen: speechSynthesis (no fake audio file) ---------- */
-  const QUOTE = "Kadang, persoalan terasa rumit karena kita melihatnya dari satu sisi. Mari buka sudut pandang lain.";
-  const listenBtn = document.getElementById("listenBtn");
-  const listenLabel = document.getElementById("listenLabel");
-  const listenNote = document.getElementById("listenNote");
-  const floatPlayer = document.getElementById("floatPlayer");
-  const supported = "speechSynthesis" in window;
-  if (!supported && listenNote) {
-    listenNote.textContent = "Browser ini tidak mendukung text-to-speech — kutipan tetap dapat dibaca pada teks kinetik di atas.";
-    if (listenBtn) listenBtn.disabled = true;
-    if (floatPlayer) floatPlayer.hidden = true;
-  }
-  function stopSpeech() {
-    if (supported) window.speechSynthesis.cancel();
-    [listenBtn, floatPlayer].forEach(function (b) { if (b) b.setAttribute("aria-pressed", "false"); });
-    if (listenLabel) listenLabel.textContent = "Dengarkan kutipan ini";
-  }
-  function toggleSpeech() {
-    if (!supported) return;
-    if (window.speechSynthesis.speaking) { stopSpeech(); return; }
-    const u = new SpeechSynthesisUtterance(QUOTE);
-    u.lang = "id-ID";
-    u.rate = 0.96;
-    u.onend = stopSpeech;
-    u.onerror = stopSpeech;
-    [listenBtn, floatPlayer].forEach(function (b) { if (b) b.setAttribute("aria-pressed", "true"); });
-    if (listenLabel) listenLabel.textContent = "Sedang memutar… ketuk untuk berhenti";
-    window.speechSynthesis.cancel();
-    window.speechSynthesis.speak(u);
-  }
-  if (listenBtn) listenBtn.addEventListener("click", toggleSpeech);
-  if (floatPlayer) floatPlayer.addEventListener("click", toggleSpeech);
-
-  /* Floating player appears while Stage is in view */
-  const stageEl = document.getElementById("stage");
-  if (floatPlayer && stageEl && supported) {
-    const fpIO = new IntersectionObserver(function (entries) {
+  if ("IntersectionObserver" in window) {
+    const dockIO = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
-        floatPlayer.hidden = !en.isIntersecting;
+        if (en.isIntersecting) {
+          dockItems.forEach(function (item) {
+            item.classList.toggle("is-active", item.dataset.target === en.target.id);
+          });
+        }
       });
-    }, { threshold: 0.08 });
-    fpIO.observe(stageEl);
+    }, { rootMargin: "-40% 0px -45% 0px" });
+    ["stage", "impact", "studio", "connect"].forEach(function (id) {
+      const el = document.getElementById(id);
+      if (el) dockIO.observe(el);
+    });
   }
 
-  /* ---------- Footer year ---------- */
+  /* ================= Bento 3D tilt (halus via lerp, sentuh didukung) ================= */
+  if (!reduced) {
+    document.querySelectorAll(".tilt").forEach(function (card) {
+      let trx = 0, try_ = 0, crx = 0, cry = 0, rafId = null;
+      function render() {
+        crx += (trx - crx) * 0.14;
+        cry += (try_ - cry) * 0.14;
+        card.style.transform = "perspective(900px) rotateY(" + cry.toFixed(2) + "deg) rotateX(" + (-crx).toFixed(2) + "deg) translateY(-3px)";
+        if (Math.abs(trx - crx) > 0.02 || Math.abs(try_ - cry) > 0.02) {
+          rafId = requestAnimationFrame(render);
+        } else {
+          rafId = null;
+          if (trx === 0 && try_ === 0) card.style.transform = "";
+        }
+      }
+      function kick() { if (!rafId) rafId = requestAnimationFrame(render); }
+      function aim(e) {
+        const r = card.getBoundingClientRect();
+        try_ = ((e.clientX - r.left) / r.width - 0.5) * 10;
+        trx = ((e.clientY - r.top) / r.height - 0.5) * 10;
+        kick();
+      }
+      card.addEventListener("pointermove", function (e) {
+        if (e.pointerType === "mouse" || e.buttons) aim(e);
+      });
+      card.addEventListener("pointerdown", aim);
+      card.addEventListener("pointerleave", function () { trx = 0; try_ = 0; kick(); });
+      card.addEventListener("pointerup", function () { trx = 0; try_ = 0; kick(); });
+    });
+  }
+
+  /* ================= Footer year ================= */
   const yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 })();

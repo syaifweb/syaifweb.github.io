@@ -52,10 +52,12 @@
         <h1 class="hero-title reveal" style="--i:1">
           Halo, saya <span class="wordmark-inline">Syaif</span>.<br>
           Seorang
-          <button type="button" class="persona-pill" id="personaPill" aria-label="Ganti peran persona" title="Klik atau gulir untuk berganti peran">
+          <button type="button" class="persona-pill" id="personaPill" aria-label="Ganti peran persona. Gulir, geser, atau tekan tombol panah untuk mengganti kata dan tema warna." title="Gulir di sini untuk ganti peran">
+            <span class="pill-scroll-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
             <span id="personaWord">pendengar &amp; teman diskusi</span>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
+          <span class="pill-hint" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> gulir / geser di sini untuk ganti peran &amp; warna</span>
         </h1>
         <p class="hero-tagline reveal" style="--i:2">Memahami lebih dalam. <em>Berdampak lebih luas.</em></p>
         <p class="hero-desc reveal" id="personaDesc" style="--i:3">Pendengar dan teman berdiskusi yang baik — membuka ruang untuk lebih dari satu sudut pandang, sebelum kita menyimpulkan bersama.</p>
@@ -76,7 +78,7 @@
       <aside class="deck reveal" style="--i:3" aria-label="Panel kontrol persona">
         <div class="deck-head">
           <span class="deck-label">Control Deck</span>
-          <span class="deck-hint">Pilih peran · tema aksen berubah</span>
+          <span class="deck-hint">Klik · gulir · geser pill di hero</span>
         </div>
         <div class="deck-roles" role="radiogroup" aria-label="Pilih peran">
           <button type="button" class="deck-role is-active" data-set-persona="diskusi" role="radio" aria-checked="true">
@@ -126,9 +128,10 @@
         <p class="sec-lead">Kacamata sosiologi bertemu pengalaman debat nasional: mendengar lebih dahulu, mengurai gagasan dengan jernih, lalu mengajak orang berpikir bersama — bukan menggurui.</p>
       </header>
 
-      <div class="kinetic reveal" aria-label="Kutipan">
-        <div class="kinetic-track" id="kineticTrack">
-          <p>“Kadang, persoalan terasa rumit karena kita melihatnya dari satu sisi. Mari buka sudut pandang lain.”&nbsp;<em>— buka sudut pandang lain —</em>&nbsp;“Kadang, persoalan terasa rumit karena kita melihatnya dari satu sisi. Mari buka sudut pandang lain.”&nbsp;</p>
+      <div class="kinetic reveal" id="kinetic" aria-label="Kutipan: Kadang, persoalan terasa rumit karena kita melihatnya dari satu sisi. Mari buka sudut pandang lain.">
+        <div class="kinetic-track" id="kineticTrack" aria-hidden="true">
+          <span class="kinetic-chunk">“Kadang, persoalan terasa rumit karena kita melihatnya dari satu sisi. Mari <em>buka sudut pandang lain.</em>”&nbsp;·&nbsp;</span>
+          <span class="kinetic-chunk">“Kadang, persoalan terasa rumit karena kita melihatnya dari satu sisi. Mari <em>buka sudut pandang lain.</em>”&nbsp;·&nbsp;</span>
         </div>
       </div>
 
@@ -137,13 +140,11 @@
           <p class="card-tag">Sorotan debat</p>
           <h3>Pembicara Terbaik G-Sastrasia 2018</h3>
           <p>Debat Nasional G-Sastrasia di UNJ Jakarta — juga Juara I beregu pada kompetisi yang sama. Fondasi cara saya mendekati persoalan: konteks dulu, simpulan kemudian.</p>
-          <button type="button" class="listen-btn" id="listenBtn" aria-pressed="false">
-            <span class="listen-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
-            </span>
-            <span id="listenLabel">Dengarkan kutipan ini</span>
-          </button>
-          <p class="fineprint" id="listenNote">Narasi suara dibuat langsung di browsermu (text-to-speech) — tanpa berkas audio eksternal.</p>
+          <ul class="stage-stats" aria-label="Capaian debat pilihan">
+            <li><strong>2018</strong><span>Pembicara Terbaik + Juara I beregu · G-Sastrasia, UNJ</span></li>
+            <li><strong>2019</strong><span>Best Speaker · Debat Mahasiswa Nasional, UIN Sunan Ampel</span></li>
+            <li><strong>2019</strong><span>Best Speaker + Juara I beregu · Pekan Budaya, UIN Sunan Kalijaga</span></li>
+          </ul>
         </article>
 
         <article class="card reveal" style="--i:2">
@@ -381,12 +382,6 @@
     </div>
   </div>
 </footer>
-
-<!-- ============ FLOATING PLAYER (Stage) ============ -->
-<button type="button" class="float-player" id="floatPlayer" aria-pressed="false" hidden>
-  <span class="fp-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
-  <span class="fp-text"><strong>Dengarkan kutipan</strong><small>Stage · suara browser</small></span>
-</button>
 
 <!-- ============ FLOATING DOCK ============ -->
 <nav class="dock" id="dock" aria-label="Dock navigasi">
