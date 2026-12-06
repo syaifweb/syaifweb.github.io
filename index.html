@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="id" data-persona="diskusi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>syaif. — Syaifuddin Sholeh Ts · Memahami lebih dalam. Berdampak lebih luas.</title>
+<meta name="description" content="Syaifuddin Sholeh Ts — perspektif sosial, komunikasi, dan kreativitas digital. Pembicara & pendebat, perancang visual & web, pelayan publik. Memahami lebih dalam. Berdampak lebih luas.">
+<meta property="og:title" content="syaif. — Syaifuddin Sholeh Ts">
+<meta property="og:description" content="Memahami lebih dalam. Berdampak lebih luas. Perspektif sosial · Komunikasi · Kreativitas digital.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#203C35">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23203C35'/%3E%3Cpath d='M42 16c-1.8-4-6-6.5-10.5-6.5-6.2 0-10.5 4-10.5 9.3 0 4.8 3 7.4 7.8 9.2l6.4 2.4c4.4 1.6 7 4 7 7.8 0 5.4-4.4 9.3-10.7 9.3-5.3 0-9.6-2.7-11.5-7.3' fill='none' stroke='%23D6EB78' stroke-width='6' stroke-linecap='round'/%3E%3Ccircle cx='49' cy='47' r='4' fill='%23D6EB78'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Scroll progress (Control Deck) -->
+<div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header" id="siteHeader">
+  <div class="wrap header-in">
+    <a class="brand" href="#atas" aria-label="syaif. — kembali ke atas">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+        <path d="M42 16c-1.8-4-6-6.5-10.5-6.5-6.2 0-10.5 4-10.5 9.3 0 4.8 3 7.4 7.8 9.2l6.4 2.4c4.4 1.6 7 4 7 7.8 0 5.4-4.4 9.3-10.7 9.3-5.3 0-9.6-2.7-11.5-7.3" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="49" cy="47" r="4" fill="currentColor"/>
+      </svg>
+      <span class="brand-word">syaif<em>.</em></span>
+      <span class="brand-sub">Syaifuddin Sholeh Ts</span>
+    </a>
+    <nav class="topnav" aria-label="Navigasi utama">
+      <a href="#stage">Stage</a>
+      <a href="#impact">Impact</a>
+      <a href="#studio">Studio</a>
+      <a href="#tentang">Tentang</a>
+    </nav>
+    <a class="btn btn-lime btn-sm header-cta" href="#connect">Mulai percakapan</a>
+  </div>
+</header>
+
+<main id="atas">
+
+  <!-- ============ HERO / PERSONA ============ -->
+  <section class="hero" id="hero">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow reveal"><span class="eyebrow-dot"></span> The Thoughtful Connector — Berpikir jernih. Bergerak berarti.</p>
+        <h1 class="hero-title reveal" style="--i:1">
+          Halo, saya <span class="wordmark-inline">Syaif</span>.<br>
+          Seorang
+          <button type="button" class="persona-pill" id="personaPill" aria-label="Ganti peran persona" title="Klik atau gulir untuk berganti peran">
+            <span id="personaWord">pendengar &amp; teman diskusi</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </h1>
+        <p class="hero-tagline reveal" style="--i:2">Memahami lebih dalam. <em>Berdampak lebih luas.</em></p>
+        <p class="hero-desc reveal" id="personaDesc" style="--i:3">Pendengar dan teman berdiskusi yang baik — membuka ruang untuk lebih dari satu sudut pandang, sebelum kita menyimpulkan bersama.</p>
+        <div class="hero-actions reveal" style="--i:4">
+          <a class="btn btn-lime" href="#stage">Jelajahi panggung
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn btn-ghost-light" href="#studio">Lihat karya studio</a>
+        </div>
+        <ul class="hero-chips reveal" style="--i:5" aria-label="Sorotan">
+          <li><strong>2018</strong> Pembicara Terbaik · Debat Nasional G-Sastrasia</li>
+          <li><strong>2019</strong> Mahasiswa Terbaik Fishum · UIN Sunan Kalijaga</li>
+          <li><strong>2024</strong> Pegawai Terinovatif · Pengadilan Agama Amuntai</li>
+        </ul>
+      </div>
+
+      <!-- Control Deck -->
+      <aside class="deck reveal" style="--i:3" aria-label="Panel kontrol persona">
+        <div class="deck-head">
+          <span class="deck-label">Control Deck</span>
+          <span class="deck-hint">Pilih peran · tema aksen berubah</span>
+        </div>
+        <div class="deck-roles" role="radiogroup" aria-label="Pilih peran">
+          <button type="button" class="deck-role is-active" data-set-persona="diskusi" role="radio" aria-checked="true">
+            <span class="role-dot dot-lime"></span>
+            <span class="role-text"><strong>Teman diskusi</strong><small>Pendengar yang baik, ruang untuk semua perspektif</small></span>
+          </button>
+          <button type="button" class="deck-role" data-set-persona="stage" role="radio" aria-checked="false">
+            <span class="role-dot dot-lime"></span>
+            <span class="role-text"><strong>Pembicara &amp; pendebat</strong><small>Stage — argumen jernih, dialog hangat</small></span>
+          </button>
+          <button type="button" class="deck-role" data-set-persona="impact" role="radio" aria-checked="false">
+            <span class="role-dot dot-lilac"></span>
+            <span class="role-text"><strong>Pelayan publik</strong><small>Impact — pelayanan &amp; perbaikan yang berarti</small></span>
+          </button>
+          <button type="button" class="deck-role" data-set-persona="studio" role="radio" aria-checked="false">
+            <span class="role-dot dot-paper"></span>
+            <span class="role-text"><strong>Perancang visual &amp; web</strong><small>Studio — gagasan menjadi karya digital</small></span>
+          </button>
+        </div>
+        <div class="deck-foot">
+          <span class="palette" aria-hidden="true">
+            <i style="background:#203C35"></i><i style="background:#F4F3ED"></i><i style="background:#D6EB78"></i><i style="background:#E3DDEF"></i>
+          </span>
+          <span>Forest · Paper · Lime · Lilac</span>
+        </div>
+      </aside>
+    </div>
+    <p class="hero-scrollhint" aria-hidden="true">Gulir untuk menjelajah
+      <svg viewBox="0 0 24 24"><path d="M12 4v16M6 14l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </p>
+  </section>
+
+  <!-- ============ KINETIC MARQUEE ============ -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marqueeTrack">
+      <span>Memahami <em>·</em> Menghubungkan <em>·</em> Mewujudkan <em>·</em>&nbsp;</span>
+      <span>Memahami <em>·</em> Menghubungkan <em>·</em> Mewujudkan <em>·</em>&nbsp;</span>
+    </div>
+  </div>
+
+  <!-- ============ STAGE ============ -->
+  <section class="section section-paper" id="stage" data-dock="stage">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <p class="kicker"><span>01</span> Stage — Speaking &amp; Debate</p>
+        <h2>Berwibawa di panggung,<br><em>hangat</em> dalam dialog.</h2>
+        <p class="sec-lead">Kacamata sosiologi bertemu pengalaman debat nasional: mendengar lebih dahulu, mengurai gagasan dengan jernih, lalu mengajak orang berpikir bersama — bukan menggurui.</p>
+      </header>
+
+      <div class="kinetic reveal" aria-label="Kutipan">
+        <div class="kinetic-track" id="kineticTrack">
+          <p>“Kadang, persoalan terasa rumit karena kita melihatnya dari satu sisi. Mari buka sudut pandang lain.”&nbsp;<em>— buka sudut pandang lain —</em>&nbsp;“Kadang, persoalan terasa rumit karena kita melihatnya dari satu sisi. Mari buka sudut pandang lain.”&nbsp;</p>
+        </div>
+      </div>
+
+      <div class="stage-grid">
+        <article class="card reveal" style="--i:1">
+          <p class="card-tag">Sorotan debat</p>
+          <h3>Pembicara Terbaik G-Sastrasia 2018</h3>
+          <p>Debat Nasional G-Sastrasia di UNJ Jakarta — juga Juara I beregu pada kompetisi yang sama. Fondasi cara saya mendekati persoalan: konteks dulu, simpulan kemudian.</p>
+          <button type="button" class="listen-btn" id="listenBtn" aria-pressed="false">
+            <span class="listen-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+            </span>
+            <span id="listenLabel">Dengarkan kutipan ini</span>
+          </button>
+          <p class="fineprint" id="listenNote">Narasi suara dibuat langsung di browsermu (text-to-speech) — tanpa berkas audio eksternal.</p>
+        </article>
+
+        <article class="card reveal" style="--i:2">
+          <p class="card-tag">Di atas panggung</p>
+          <ul class="event-list">
+            <li><span>2021</span><div><strong>Webinar Kewirausahaan</strong><small>“Set up Your Mind to be Creative Young Enterpreneur” — HMPS Ekonomi Syariah UIN Sunan Kalijaga</small></div></li>
+            <li><span>2021</span><div><strong>Workshop Nasional</strong><small>“How to be a Good Debater” — Komunitas Dialektika Laris</small></div></li>
+            <li><span>2021</span><div><strong>Studium Generale IPMAJU</strong><small>“Meretas Digitalisasi untuk Mengukir Prestasi”</small></div></li>
+            <li><span>2019</span><div><strong>Best Speaker</strong><small>Debat Mahasiswa Nasional (UIN Sunan Ampel) &amp; Debat Ilmiah Pekan Budaya (UIN Sunan Kalijaga)</small></div></li>
+          </ul>
+        </article>
+
+        <article class="card reveal" style="--i:3">
+          <p class="card-tag">Di balik meja juri &amp; moderator</p>
+          <ul class="event-list">
+            <li><span>2021</span><div><strong>Juri</strong><small>Lomba Debat Bahasa Indonesia SLTA Nasional — SMA Labschool Kemayoran</small></div></li>
+            <li><span>2019</span><div><strong>Moderator</strong><small>Bedah Buku “Bersahabat dengan Alam, Belajar bersama Suku Dayak” — Lab Sosiologi UIN Sunan Kalijaga</small></div></li>
+            <li><span>2019</span><div><strong>Juri</strong><small>Lomba Debat Pendidikan MPI Fair — UIN Sunan Kalijaga</small></div></li>
+            <li><span>2018</span><div><strong>Panitia &amp; Pimpinan Sidang</strong><small>Rapat Anggota Tahunan Kopma UIN Suka</small></div></li>
+          </ul>
+        </article>
+      </div>
+
+      <p class="stage-note reveal">Di luar sorotan di atas, CV mencatat 22 pengalaman kompetisi — termasuk Juara I Debat se-Jateng &amp; DIY 2019, Juara II Debat Nasional Sharia Economic Festival 2018 (UAD), dan delegasi PIONIR IX PTKIN Nasional di Malang (2019).</p>
+    </div>
+  </section>
+
+  <!-- ============ IMPACT ============ -->
+  <section class="section section-forest" id="impact" data-dock="impact">
+    <div class="wrap">
+      <header class="sec-head light reveal">
+        <p class="kicker"><span>02</span> Impact — Public Serving</p>
+        <h2>Pengabdian yang <em>berarti,</em><br>langkah demi langkah.</h2>
+        <p class="sec-lead">Satu sisi tetap di tempat, sisi lain terus bercerita. Perjalanan dari ruang kuliah sosiologi menuju pelayanan publik — dengan empati, kejernihan, dan integritas.</p>
+      </header>
+
+      <div class="impact-grid">
+        <div class="impact-sticky">
+          <div class="impact-panel" id="impactPanel">
+            <p class="impact-year" id="impactYear">2017</p>
+            <h3 id="impactTitle">Fondasi sosiologi</h3>
+            <p id="impactText">Memasuki S1 Sosiologi di UIN Sunan Kalijaga — belajar membaca konteks dan memahami manusia dari lebih dari satu sudut pandang.</p>
+            <div class="impact-dots" aria-hidden="true">
+              <span class="is-on"></span><span></span><span></span><span></span>
+            </div>
+          </div>
+        </div>
+        <div class="impact-steps">
+          <article class="step reveal" data-year="2017" data-title="Fondasi sosiologi" data-text="Memasuki S1 Sosiologi di UIN Sunan Kalijaga — belajar membaca konteks dan memahami manusia dari lebih dari satu sudut pandang.">
+            <p class="step-num">01</p>
+            <h3>2017–2021 · S1 Sosiologi, UIN Sunan Kalijaga</h3>
+            <p>Di sela kuliah: aktif di Kopma UIN Suka (hingga Pengawas), Laboratorium Sosiologi, dan IPMAJU Yogyakarta. Lulus sebagai <strong>Mahasiswa Terbaik Fishum 2019</strong> dan <strong>Mahasiswa Berprestasi UIN Sunan Kalijaga</strong>.</p>
+          </article>
+          <article class="step reveal" data-year="2022" data-title="Memasuki pelayanan publik" data-text="Bergabung sebagai Analis Perencanaan, Evaluasi, dan Pelaporan — dan menyelesaikan Latsar CPNS sebagai Lulusan Terbaik 2.">
+            <p class="step-num">02</p>
+            <h3>2022–2023 · Analis Perencanaan, Evaluasi &amp; Pelaporan</h3>
+            <p>Mahkamah Agung RI c.q. Pengadilan Agama Amuntai. Pada tahun yang sama, menyelesaikan Latsar CPNS sebagai <strong>Lulusan Terbaik 2</strong> (Balai Diklat Kemenag Kalsel) — ketelitian dokumen dan evaluasi menjadi kebiasaan kerja.</p>
+          </article>
+          <article class="step reveal" data-year="2023" data-title="Penelaah Teknis Kebijakan" data-text="Hingga hari ini: menelaah teknis kebijakan dengan semangat perbaikan layanan yang terus-menerus.">
+            <p class="step-num">03</p>
+            <h3>2023 — sekarang · Penelaah Teknis Kebijakan</h3>
+            <p>Melanjutkan pengabdian di Pengadilan Agama Amuntai dengan fokus pada penelaahan teknis kebijakan — memeriksa, memberi alasan, dan memastikan keputusan dapat dipertanggungjawabkan.</p>
+          </article>
+          <article class="step reveal" data-year="2024" data-title="Pegawai Terinovatif" data-text="Penghargaan Pegawai Terinovatif 2024 dari Pengadilan Agama Amuntai — bukti kecil bahwa perbaikan yang berguna selalu punya ruang.">
+            <p class="step-num">04</p>
+            <h3>2024 · Pegawai Terinovatif</h3>
+            <p>Penghargaan <strong>Pegawai Terinovatif</strong> dari Pengadilan Agama Amuntai — pengingat bahwa semangat perbaikan, sekecil apa pun, layak dirawat dan dibagikan.</p>
+          </article>
+        </div>
+      </div>
+
+      <ul class="values reveal" aria-label="Nilai dalam tindakan">
+        <li><strong>Empati</strong><span>Pahami konteks</span></li>
+        <li><strong>Kejernihan</strong><span>Jelaskan alasan</span></li>
+        <li><strong>Keterbukaan</strong><span>Terima koreksi</span></li>
+        <li><strong>Daya cipta</strong><span>Cari lebih dari satu cara</span></li>
+        <li><strong>Integritas</strong><span>Hormati batas personal &amp; kedinasan</span></li>
+      </ul>
+      <p class="fineprint fineprint-light reveal">Situs ini adalah situs personal. Isi halaman ini merujuk pada riwayat hidup pemilik dan tidak mewakili lembaga mana pun.</p>
+    </div>
+  </section>
+
+  <!-- ============ STUDIO ============ -->
+  <section class="section section-paper" id="studio" data-dock="studio">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <p class="kicker"><span>03</span> Studio — Design &amp; Web/App</p>
+        <h2>Gagasan yang <em>diwujudkan</em><br>menjadi karya digital.</h2>
+        <p class="sec-lead">Sisi eksekusi visual: dari desain grafis hingga web. Arahkan kursor ke kartu proyek untuk melihatnya miring mengikuti gerakmu — setiap kartu adalah panel kontrol kecilnya sendiri.</p>
+      </header>
+
+      <div class="bento">
+        <!-- Sosiografis — besar -->
+        <article class="bento-card tilt reveal span-2" style="--i:0">
+          <div class="mock mock-phone" aria-hidden="true">
+            <div class="mock-bar"><i></i><i></i><i></i><span>sosiografis</span></div>
+            <div class="mock-body">
+              <div class="skel skel-title"></div><div class="skel"></div><div class="skel short"></div>
+              <div class="mock-chip-row"><span class="mock-chip is-lime"></span><span class="mock-chip"></span><span class="mock-chip"></span></div>
+            </div>
+          </div>
+          <p class="card-tag">Media edukasi · @sosiografis</p>
+          <h3>Sosiografis</h3>
+          <p>Inisiatif media edukasi berbasis perspektif sosial — dicantumkan dalam CV sebagai karya aktif. Fenomena sehari-hari dibaca dengan kacamata sosiologi, disampaikan dengan bahasa yang membumi.</p>
+          <p class="status status-active"><span></span>Aktif menurut CV</p>
+        </article>
+
+        <!-- Graphic designer -->
+        <article class="bento-card tilt reveal" style="--i:1">
+          <div class="mock mock-art" aria-hidden="true"><span class="art-s">Aa</span><span class="art-line"></span><span class="art-line short"></span></div>
+          <p class="card-tag">Desain grafis · 2020–2021</p>
+          <h3>Graphic Designer — PT TBK Group</h3>
+          <p>Pengalaman profesional desain grafis dua dimensi dan animasi — keahlian teknis dengan indikator tertinggi di CV (80%).</p>
+        </article>
+
+        <!-- Ioforia -->
+        <article class="bento-card tilt reveal" style="--i:2">
+          <div class="mock mock-browser" aria-hidden="true">
+            <div class="mock-bar"><i></i><i></i><i></i><span>ioforia.net</span></div>
+            <div class="mock-body"><div class="skel skel-title"></div><div class="skel"></div><div class="skel short"></div></div>
+          </div>
+          <p class="card-tag">Website &amp; design agency</p>
+          <h3>Ioforia</h3>
+          <p>Studio web &amp; desain yang pernah dijalankan — bagian dari perjalanan belajar membangun produk digital.</p>
+          <p class="status status-archive"><span></span>Arsip · sudah tutup menurut CV</p>
+        </article>
+
+        <!-- Publikasi -->
+        <article class="bento-card reveal" style="--i:3">
+          <p class="card-tag">Publikasi &amp; karya ilmiah</p>
+          <ul class="pub-list">
+            <li><strong>Kapitalisme Terselubung pada Bisnis Digital; Studi Kasus Gojek (2010–2020)</strong><small>Skripsi Sosiologi · UIN Sunan Kalijaga, 2021</small></li>
+            <li><strong>Dari Nature ke Pamer: Makna dan Motivasi Berwisata Generasi Muda</strong><small>Jurnal Sosiologi Reflektif, 2021 · bersama B.J. Sujibto</small></li>
+            <li><strong>Mengulas Literatur Keislaman Generasi Milenial</strong><small>Resensi · Jurnal Sosiologi Reflektif, 2018</small></li>
+          </ul>
+        </article>
+
+        <!-- Sosiolog Amatir -->
+        <article class="bento-card tilt reveal" style="--i:4">
+          <div class="mock mock-phone sm" aria-hidden="true">
+            <div class="mock-bar"><i></i><span>@sosiologamatir_</span></div>
+            <div class="mock-body"><div class="skel skel-title"></div><div class="skel"></div></div>
+          </div>
+          <p class="card-tag">Microblog Instagram</p>
+          <h3>Sosiolog Amatir</h3>
+          <p>Ruang microblog untuk membaca fenomena dengan cara yang ringan dan terbuka.</p>
+          <p class="status status-archive"><span></span>Sedang rebranding menurut CV</p>
+        </article>
+
+        <!-- Keahlian -->
+        <article class="bento-card reveal span-2" style="--i:5">
+          <p class="card-tag">Indikator penguasaan menurut CV</p>
+          <h3 class="skills-title">Kotak perkakas</h3>
+          <div class="skills">
+            <div class="skill"><span>Public speaking &amp; debat</span><div class="bar"><i data-w="88"></i></div><b>88%</b></div>
+            <div class="skill"><span>Komunikasi</span><div class="bar"><i data-w="80"></i></div><b>80%</b></div>
+            <div class="skill"><span>Desain grafis 2D &amp; animasi</span><div class="bar"><i data-w="80"></i></div><b>80%</b></div>
+            <div class="skill"><span>Berpikir kritis &amp; analitis</span><div class="bar"><i data-w="75"></i></div><b>75%</b></div>
+            <div class="skill"><span>Pengembangan web</span><div class="bar"><i data-w="45"></i></div><b>45%</b></div>
+          </div>
+          <p class="fineprint">Angka adalah indikator penguasaan sebagaimana tertulis di CV — termasuk pengembangan web pada level dasar–menengah, yang terus diasah lewat situs seperti ini.</p>
+        </article>
+
+        <!-- Arsip lain -->
+        <article class="bento-card reveal" style="--i:6">
+          <p class="card-tag">Jejak studio lainnya</p>
+          <ul class="archive-list">
+            <li><strong>Ioforia Books</strong><span>Perpustakaan digital · Arsip</span></li>
+            <li><strong>Market Desain</strong><span>Platform sumber daya desain · Arsip</span></li>
+            <li><strong>CAN Indonesia</strong><span>Organisasi non-pemerintah · Tidak aktif</span></li>
+          </ul>
+          <p class="fineprint">Status ditulis apa adanya sesuai CV — yang tutup disebut arsip, bukan seolah masih beroperasi.</p>
+        </article>
+      </div>
+      <p class="fineprint reveal">Pratinjau pada kartu adalah ilustrasi antarmuka yang dibuat dengan CSS, bukan tangkapan layar resmi — agar tidak menyiratkan dokumentasi yang tidak dimiliki.</p>
+    </div>
+  </section>
+
+  <!-- ============ TENTANG ============ -->
+  <section class="section section-lilac" id="tentang">
+    <div class="wrap tentang-grid">
+      <div class="reveal">
+        <p class="kicker"><span>04</span> Tentang</p>
+        <h2>Tidak semua hal harus dilihat<br>dari <em>satu sisi.</em></h2>
+        <p class="sec-lead">Buka ruang untuk perspektif lain. Pahami sebelum menyimpulkan.</p>
+        <blockquote class="motto">“Kunci hidup bahagia adalah tidak bergantung pada satu cara.”<cite>— Motto hidup, menurut CV</cite></blockquote>
+      </div>
+      <div class="reveal" style="--i:1">
+        <p class="body-text">Syaifuddin Sholeh Ts adalah lulusan Sosiologi UIN Sunan Kalijaga dengan pengalaman dalam komunikasi publik, debat, desain grafis, dan pelayanan publik. Melalui perspektif sosial dan pendekatan kreatif, ia mengajak audiens memahami persoalan dari beragam sudut pandang.</p>
+        <p class="body-text">Pengalamannya sebagai pembicara, moderator, dan juri debat menjadi landasan untuk membangun percakapan yang jernih, terbuka, dan bermakna — untuk mahasiswa dan profesional muda yang ingin bertumbuh, serta komunitas dan institusi pendidikan yang membuka forum diskusi.</p>
+        <ul class="pillar-list" aria-label="Pilar konten">
+          <li><b>40%</b><span><strong>Perspektif sosial</strong> — fenomena sehari-hari, konteks manusia</span></li>
+          <li><b>30%</b><span><strong>Komunikasi</strong> — argumentasi, mendengar, dialog beretika</span></li>
+          <li><b>20%</b><span><strong>Kreativitas digital</strong> — mengubah gagasan menjadi karya</span></li>
+          <li><b>10%</b><span><strong>Refleksi pelayanan</strong> — pembelajaran umum, tanpa data internal</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONNECT ============ -->
+  <section class="section section-forest connect" id="connect" data-dock="connect">
+    <div class="wrap connect-in reveal">
+      <svg class="connect-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+        <path d="M42 16c-1.8-4-6-6.5-10.5-6.5-6.2 0-10.5 4-10.5 9.3 0 4.8 3 7.4 7.8 9.2l6.4 2.4c4.4 1.6 7 4 7 7.8 0 5.4-4.4 9.3-10.7 9.3-5.3 0-9.6-2.7-11.5-7.3" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="49" cy="47" r="3.6" fill="currentColor"/>
+      </svg>
+      <h2>Mari buka <em>sudut pandang</em> lain.</h2>
+      <p>Untuk undangan sebagai pembicara, moderator, atau juri — dan untuk sekadar bertukar perspektif — sampaikan lewat Instagram.</p>
+      <div class="connect-actions">
+        <a class="btn btn-lime" href="https://www.instagram.com/syaifuddinsholehts" target="_blank" rel="noopener">@syaifuddinsholehts di Instagram</a>
+        <a class="btn btn-ghost-light" href="#atas">Kembali ke atas</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="wrap footer-in">
+    <div class="footer-brand">
+      <span class="brand-word big">syaif<em>.</em></span>
+      <p>Syaifuddin Sholeh Ts<br>Perspektif sosial · Komunikasi · Kreativitas digital</p>
+    </div>
+    <p class="footer-tag">Perspektif bertemu.<br><em>Kemungkinan bertumbuh.</em></p>
+    <div class="footer-meta">
+      <p>© <span id="year">2026</span> Syaifuddin Sholeh Ts · Situs personal — bukan situs resmi institusi mana pun.</p>
+      <p class="palette-line" aria-label="Palet brand">
+        <i style="background:#203C35"></i> Forest #203C35 ·
+        <i style="background:#F4F3ED"></i> Paper #F4F3ED ·
+        <i style="background:#D6EB78"></i> Lime #D6EB78 ·
+        <i style="background:#E3DDEF"></i> Lilac #E3DDEF
+      </p>
+      <p>Materi merujuk pada Daftar Riwayat Hidup pemilik (7 halaman). Logo “ruang temu” pada situs ini adalah gambar ulang web dari konsep identitas — ganti dengan berkas master bila tersedia.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ FLOATING PLAYER (Stage) ============ -->
+<button type="button" class="float-player" id="floatPlayer" aria-pressed="false" hidden>
+  <span class="fp-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
+  <span class="fp-text"><strong>Dengarkan kutipan</strong><small>Stage · suara browser</small></span>
+</button>
+
+<!-- ============ FLOATING DOCK ============ -->
+<nav class="dock" id="dock" aria-label="Dock navigasi">
+  <button type="button" class="dock-item" data-target="stage" data-persona-link="stage">
+    <span class="dock-tip">Stage<em>Speaking &amp; Debate</em></span>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3z" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+    <span class="dock-dot" aria-hidden="true"></span>
+  </button>
+  <button type="button" class="dock-item" data-target="impact" data-persona-link="impact">
+    <span class="dock-tip">Impact<em>Public Serving</em></span>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M15.5 8.5l-2 5-5 2 2-5z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>
+    <span class="dock-dot" aria-hidden="true"></span>
+  </button>
+  <button type="button" class="dock-item" data-target="studio" data-persona-link="studio">
+    <span class="dock-tip">Studio<em>Design &amp; Web/App</em></span>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M3 13l9 5 9-5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>
+    <span class="dock-dot" aria-hidden="true"></span>
+  </button>
+  <button type="button" class="dock-item" data-target="connect" data-persona-link="diskusi">
+    <span class="dock-tip">Connect<em>Mulai percakapan</em></span>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M8 9h8M8 12.5h5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+    <span class="dock-dot" aria-hidden="true"></span>
+  </button>
+</nav>
+
+<script src="script.js"></script>
+</body>
+</html>
