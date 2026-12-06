@@ -165,54 +165,26 @@
   }, { passive: true });
   onScrollFrame();
 
-  /* ================= Marquee atas + Kinetic Stage (loop rAF) ================= */
-  function measureChunk(track) {
-    return track && track.children[0] ? track.children[0].offsetWidth : 0;
-  }
-  const marqueeTrack = document.getElementById("marqueeTrack");
-  const kineticTrack = document.getElementById("kineticTrack");
+  /* ================= Marquee & Kinetic — digerakkan animasi CSS,
+     JS hanya menambah scrub mengikuti posisi scroll pada Stage =================
+     Animasi dasar (mqMove/kinMove di CSS) selalu berjalan tanpa JS;
+     wrapper .kinetic-scrub digeser JS sesuai progres section → efek
+     scroll-linked yang terasa, tanpa bertabrakan dengan animasi CSS. */
   const kineticSection = document.getElementById("kinetic");
-  let mqHalf = measureChunk(marqueeTrack);
-  let kinHalf = measureChunk(kineticTrack);
-  let mqOffset = 0, kinOffset = 0;
-
-  function measureAll() {
-    mqHalf = measureChunk(marqueeTrack);
-    kinHalf = measureChunk(kineticTrack);
+  const kineticScrub = document.getElementById("kineticScrub");
+  function updateKineticScrub() {
+    if (!kineticSection || !kineticScrub || reduced) return;
+    const r = kineticSection.getBoundingClientRect();
+    const vh = window.innerHeight;
+    /* progress 0 → 1 saat section melintasi viewport */
+    const p = Math.max(0, Math.min(1, (vh - r.top) / (vh + r.height)));
+    kineticScrub.style.transform = "translateX(" + (-p * 300).toFixed(1) + "px)";
   }
-  window.addEventListener("resize", measureAll);
-  window.addEventListener("load", measureAll);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureAll);
-  measureAll();
-
-  function wrapOffset(off, half) {
-    if (half <= 0) return off;
-    while (off <= -half) off += half;
-    while (off > 0) off -= half;
-    return off;
-  }
-  if (!reduced) {
-    (function loop() {
-      /* kecepatan mengikuti kecepatan scroll pengguna (dengan peluruhan) */
-      const boost = Math.max(-2.2, Math.min(7, scrollVel * 0.09));
-      scrollVel *= 0.88;
-
-      if (marqueeTrack && mqHalf > 0) {
-        mqOffset = wrapOffset(mqOffset - (0.55 + boost * 0.55), mqHalf);
-        marqueeTrack.style.transform = "translateX(" + mqOffset + "px)";
-      }
-      /* Kinetic: hanya digerakkan saat Stage mendekati viewport (hemat baterai) */
-      if (kineticTrack && kinHalf > 0 && kineticSection) {
-        const r = kineticSection.getBoundingClientRect();
-        const near = r.bottom > -window.innerHeight && r.top < window.innerHeight * 2;
-        if (near) {
-          kinOffset = wrapOffset(kinOffset - (0.9 + boost), kinHalf);
-          kineticTrack.style.transform = "translateX(" + kinOffset + "px)";
-        }
-      }
-      requestAnimationFrame(loop);
-    })();
-  }
+  window.addEventListener("scroll", function () {
+    requestAnimationFrame(updateKineticScrub);
+  }, { passive: true });
+  window.addEventListener("resize", updateKineticScrub);
+  updateKineticScrub();
 
   /* ================= Impact sticky scrollytelling ================= */
   const impactPanel = document.getElementById("impactPanel");

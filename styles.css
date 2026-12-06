@@ -58,13 +58,18 @@ em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:40
 .site-header{
   position:fixed;inset:0 0 auto 0;z-index:80;
   color:var(--hero-fg);
-  transition:background .4s var(--ease),color .4s var(--ease),box-shadow .4s;
+  /* Solid — menyatu dengan hero, konten tidak menembus di belakang menu */
+  background:var(--hero-bg);
+  border-bottom:1px solid rgba(244,243,237,.10);
+  transition:background .5s var(--ease),color .4s var(--ease),box-shadow .4s;
 }
+html[data-persona="studio"] .site-header{border-bottom-color:var(--line)}
 .site-header.is-scrolled{
-  background:rgba(244,243,237,.88);color:var(--ink);
+  background:rgba(244,243,237,.94);color:var(--ink);
   backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-  box-shadow:0 1px 0 var(--line);
+  box-shadow:0 10px 30px rgba(24,46,41,.10);border-bottom-color:var(--line);
 }
+section[id]{scroll-margin-top:78px}
 html[data-persona="studio"] .site-header:not(.is-scrolled){color:var(--ink)}
 .header-in{display:flex;align-items:center;gap:32px;padding-top:16px;padding-bottom:16px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
@@ -102,7 +107,7 @@ html[data-persona="studio"] .btn-ghost-light{border-color:rgba(28,41,36,.35);col
 /* ---------- hero ---------- */
 .hero{
   position:relative;background:var(--hero-bg);color:var(--hero-fg);
-  padding:150px 0 90px;overflow:hidden;
+  padding:172px 0 90px;overflow:hidden;
   transition:background .7s var(--ease),color .7s var(--ease);
 }
 .hero-glow{
@@ -125,18 +130,19 @@ html[data-persona="studio"] .btn-ghost-light{border-color:rgba(28,41,36,.35);col
   background:var(--accent);border-radius:99px;opacity:.85;transition:background .5s;
 }
 .persona-pill{
-  display:inline-flex;align-items:center;gap:6px;vertical-align:baseline;
+  display:inline-flex;align-items:center;gap:.22em;vertical-align:middle;
   background:var(--accent);color:var(--accent-ink);
-  font:inherit;font-weight:800;letter-spacing:-.02em;
-  padding:.06em .42em .1em;border-radius:999px;
+  /* Proporsional terhadap judul (h1 42–64px → pill ±20–31px), selalu satu baris */
+  font-size:.48em;font-weight:800;letter-spacing:-.015em;line-height:1.25;white-space:nowrap;
+  padding:.16em .55em .22em;border-radius:999px;
   transition:background .5s,color .5s,transform .35s var(--spring);
-  margin-left:.08em;
+  margin-left:.1em;
   cursor:ns-resize;touch-action:none;user-select:none;-webkit-user-select:none;
   box-shadow:0 10px 26px rgba(0,0,0,.18);
 }
 .persona-pill:hover{transform:translateY(-2px) rotate(-1deg)}
 .persona-pill:active{transform:scale(.96)}
-.persona-pill svg{width:.42em;height:.42em;flex:none}
+.persona-pill svg{width:.62em;height:.62em;flex:none}
 .pill-scroll-icon{animation:pillBob 1.6s ease-in-out infinite;display:inline-flex}
 @keyframes pillBob{0%,100%{transform:translateY(-1px)}50%{transform:translateY(2px)}}
 .pill-hint{
@@ -195,14 +201,15 @@ html[data-persona="studio"] .deck-role{border-color:var(--line)}
 .role-text small{font-size:12.5px;opacity:.7;font-weight:600}
 .deck-foot{display:flex;align-items:center;gap:10px;margin-top:18px;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
 .palette{display:inline-flex}
-.palette i,.palette-line i{width:14px;height:14px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.12)}
+.palette i{width:14px;height:14px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.12)}
 .palette i+i{margin-left:-5px}
 
 /* ---------- marquee ---------- */
 .marquee{background:var(--lime);color:var(--forest);overflow:hidden;padding:14px 0;border-block:2px solid var(--forest)}
-.marquee-track{display:flex;white-space:nowrap;font-weight:800;font-size:clamp(18px,2.4vw,26px);letter-spacing:-.01em;will-change:transform}
-.marquee-track span{flex:none}
+.marquee-track{display:flex;width:max-content;white-space:nowrap;font-weight:800;font-size:clamp(18px,2.4vw,26px);letter-spacing:-.01em;will-change:transform;animation:mqMove 20s linear infinite}
+.marquee-track span{flex:none;padding-left:24px}
 .marquee-track em{font-family:"Manrope",sans-serif;font-style:normal;opacity:.5}
+@keyframes mqMove{to{transform:translateX(-50%)}}
 
 /* ---------- sections ---------- */
 .section{padding:120px 0}
@@ -231,7 +238,9 @@ html[data-persona="studio"] .deck-role{border-color:var(--line)}
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
           mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
 }
-.kinetic-track{display:flex;width:max-content;will-change:transform}
+.kinetic-scrub{will-change:transform}
+.kinetic-track{display:flex;width:max-content;will-change:transform;animation:kinMove 34s linear infinite}
+@keyframes kinMove{to{transform:translateX(-50%)}}
 .kinetic-chunk{
   flex:none;white-space:nowrap;font-size:clamp(28px,4vw,46px);font-weight:800;letter-spacing:-.02em;line-height:1.25;
 }
@@ -395,9 +404,6 @@ html[data-persona="studio"] .deck-role{border-color:var(--line)}
 .footer-tag{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-size:24px;color:var(--paper);line-height:1.35}
 .footer-meta{font-size:12.5px;line-height:1.7}
 .footer-meta p+p{margin-top:10px}
-.palette-line{display:flex;flex-wrap:wrap;align-items:center;gap:5px;font-weight:700}
-.palette-line i{width:11px;height:11px}
-
 /* ---------- dock ---------- */
 .dock{
   position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:80;
@@ -468,7 +474,8 @@ html[data-persona="studio"] .deck-role{border-color:var(--line)}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .reveal{opacity:1;transform:none;transition:none}
-  .marquee-track,.kinetic-track{transform:none !important}
+  .marquee-track,.kinetic-track{animation:none;transform:none !important}
+  .bento-card.reveal.in{animation:none}
   .hero-scrollhint svg,.persona-pill.swap,.hero-desc.swap,.impact-panel.swap{animation:none}
   .dock-item,.btn,.card{transition:none}
 }
