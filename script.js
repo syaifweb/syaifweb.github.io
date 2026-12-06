@@ -186,12 +186,47 @@
   window.addEventListener("resize", updateKineticScrub);
   updateKineticScrub();
 
+  /* Watchdog running-text: bila animasi CSS tidak berjalan di browser
+     tertentu (animationName kosong), JS mengambil alih sebagai penggerak. */
+  if (!reduced) {
+    setTimeout(function () {
+      const mq = document.getElementById("marqueeTrack");
+      const kin = document.getElementById("kineticTrack");
+      function cssAnimates(el) {
+        if (!el) return false;
+        const name = getComputedStyle(el).animationName;
+        return name && name !== "none";
+      }
+      const needMq = mq && !cssAnimates(mq);
+      const needKin = kin && !cssAnimates(kin);
+      if (!needMq && !needKin) return;
+      let mqOff = 0, kinOff = 0;
+      function half(el) { return el && el.children[0] ? el.children[0].offsetWidth : 0; }
+      (function drive() {
+        if (needMq) {
+          const h = half(mq);
+          mqOff -= 1.15;
+          if (h > 0) { while (mqOff <= -h) mqOff += h; while (mqOff > 0) mqOff -= h; }
+          mq.style.transform = "translateX(" + mqOff + "px)";
+        }
+        if (needKin) {
+          const h = half(kin);
+          kinOff -= 1.35;
+          if (h > 0) { while (kinOff <= -h) kinOff += h; while (kinOff > 0) kinOff -= h; }
+          kin.style.transform = "translateX(" + kinOff + "px)";
+        }
+        requestAnimationFrame(drive);
+      })();
+    }, 900);
+  }
+
   /* ================= Impact sticky scrollytelling ================= */
   const impactPanel = document.getElementById("impactPanel");
   const impactYear = document.getElementById("impactYear");
   const impactTitle = document.getElementById("impactTitle");
   const impactText = document.getElementById("impactText");
   const impactDots = document.querySelectorAll(".impact-dots span");
+  const impactIcons = document.querySelectorAll(".impact-icon-item");
   const steps = document.querySelectorAll(".step");
   function setImpact(step) {
     if (!impactPanel || !step) return;
@@ -201,11 +236,12 @@
     if (!reduced) { impactPanel.classList.remove("swap"); void impactPanel.offsetWidth; impactPanel.classList.add("swap"); }
     const idx = Array.prototype.indexOf.call(steps, step);
     impactDots.forEach(function (d, i) { d.classList.toggle("is-on", i === idx); });
+    impactIcons.forEach(function (ic, i) { ic.classList.toggle("is-on", i === idx); });
   }
   if ("IntersectionObserver" in window) {
     const stepIO = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) { if (en.isIntersecting) setImpact(en.target); });
-    }, { threshold: 0.35, rootMargin: "-12% 0px -12% 0px" });
+    }, { threshold: 0, rootMargin: "-45% 0px -45% 0px" });
     steps.forEach(function (s) { stepIO.observe(s); });
   }
 

@@ -206,7 +206,7 @@ html[data-persona="studio"] .deck-role{border-color:var(--line)}
 
 /* ---------- marquee ---------- */
 .marquee{background:var(--lime);color:var(--forest);overflow:hidden;padding:14px 0;border-block:2px solid var(--forest)}
-.marquee-track{display:flex;width:max-content;white-space:nowrap;font-weight:800;font-size:clamp(18px,2.4vw,26px);letter-spacing:-.01em;will-change:transform;animation:mqMove 20s linear infinite}
+.marquee-track{display:flex;width:max-content;white-space:nowrap;font-weight:800;font-size:clamp(18px,2.4vw,26px);letter-spacing:-.01em;will-change:transform;animation:mqMove 14s linear infinite;animation-play-state:running}
 .marquee-track span{flex:none;padding-left:24px}
 .marquee-track em{font-family:"Manrope",sans-serif;font-style:normal;opacity:.5}
 @keyframes mqMove{to{transform:translateX(-50%)}}
@@ -239,7 +239,7 @@ html[data-persona="studio"] .deck-role{border-color:var(--line)}
           mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
 }
 .kinetic-scrub{will-change:transform}
-.kinetic-track{display:flex;width:max-content;will-change:transform;animation:kinMove 34s linear infinite}
+.kinetic-track{display:flex;width:max-content;will-change:transform;animation:kinMove 24s linear infinite;animation-play-state:running}
 @keyframes kinMove{to{transform:translateX(-50%)}}
 .kinetic-chunk{
   flex:none;white-space:nowrap;font-size:clamp(28px,4vw,46px);font-weight:800;letter-spacing:-.02em;line-height:1.25;
@@ -279,7 +279,16 @@ html[data-persona="studio"] .deck-role{border-color:var(--line)}
   background:radial-gradient(circle,var(--lime) 0%,transparent 65%);
   opacity:.14;top:-180px;right:-120px;pointer-events:none;
 }
-.impact-year{font-size:clamp(56px,7vw,88px);font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--lime)}
+.impact-icon{
+  margin-bottom:auto;width:72px;height:72px;border-radius:22px;flex:none;
+  border:1.5px solid rgba(214,235,120,.4);background:rgba(214,235,120,.08);color:var(--lime);
+  display:grid;place-items:center;box-shadow:0 14px 34px rgba(0,0,0,.22);
+}
+.impact-icon-item{display:none}
+.impact-icon-item.is-on{display:block;animation:iconPop .55s var(--spring)}
+.impact-icon-item svg{width:36px;height:36px}
+@keyframes iconPop{from{opacity:0;transform:scale(.55) rotate(-10deg)}to{opacity:1;transform:none}}
+.impact-year{font-size:clamp(56px,7vw,88px);font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--lime);margin-top:22px}
 .impact-panel h3{font-size:26px;font-weight:800;margin:10px 0 8px;letter-spacing:-.01em}
 .impact-panel p{color:rgba(244,243,237,.75);font-size:15.5px;max-width:30em}
 .impact-panel.swap{animation:descSwap .45s var(--ease)}
