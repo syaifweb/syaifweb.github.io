@@ -1,9 +1,12 @@
 /* syaif. — Interactive Stage & Control Deck
-   Persona pill (klik / gulir / geser / panah) · magnetic dock (spring physics)
+   Persona pill (klik / panah keyboard) · magnetic dock (spring physics)
    kinetic type (scroll-velocity) · sticky impact · bento spring + 3D tilt */
 (function () {
   "use strict";
   const html = document.documentElement;
+  html.classList.add("js");
+  const liveRegion = document.getElementById("liveRegion");
+  function announce(msg) { if (liveRegion) liveRegion.textContent = msg; }
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const finePointer = window.matchMedia("(pointer: fine)").matches;
 
@@ -27,7 +30,7 @@
     }
   };
   const ORDER = ["diskusi", "stage", "impact", "studio"];
-  let persona = "diskusi";
+  let persona = "stage";
 
   const pill = document.getElementById("personaPill");
   const pillWord = document.getElementById("personaWord");
@@ -50,6 +53,7 @@
       b.classList.toggle("is-active", on);
       b.setAttribute("aria-checked", on ? "true" : "false");
     });
+    announce("Peran: " + PERSONAS[key].word);
   }
   function cyclePersona(dir) {
     const i = ORDER.indexOf(persona);
@@ -57,52 +61,30 @@
   }
 
   if (pill) {
-    /* Klik / tap (diabaikan bila baru selesai drag) */
-    pill.addEventListener("click", function () {
-      if (dragMoved) { dragMoved = false; return; }
-      cyclePersona(1);
-    });
+    /* Klik / tap untuk berganti peran */
+    pill.addEventListener("click", function () { cyclePersona(1); });
 
-    /* Gulir (mouse wheel / trackpad) tepat di atas pill — akumulasi delta, lalu ganti */
-    let wheelAcc = 0, wheelTimer = null;
-    function onWheel(e) {
-      e.preventDefault();
-      wheelAcc += e.deltaY;
-      if (Math.abs(wheelAcc) >= 24) {
-        cyclePersona(wheelAcc > 0 ? 1 : -1);
-        wheelAcc = 0;
-      }
-      clearTimeout(wheelTimer);
-      wheelTimer = setTimeout(function () { wheelAcc = 0; }, 180);
-    }
-    pill.addEventListener("wheel", onWheel, { passive: false });
-    /* Sengaja tidak memasang wheel di seluruh Control Deck — agar gulir halaman tidak terjebak di hero. */
-
-    /* Geser / drag vertikal (sentuh & mouse) pada pill */
-    let dragY = null, dragMoved = false;
-    pill.addEventListener("pointerdown", function (e) {
-      dragY = e.clientY; dragMoved = false;
-      try { pill.setPointerCapture(e.pointerId); } catch (err) {}
-    });
-    pill.addEventListener("pointermove", function (e) {
-      if (dragY === null) return;
-      const dy = e.clientY - dragY;
-      if (Math.abs(dy) >= 34) {
-        cyclePersona(dy < 0 ? 1 : -1); /* geser ke atas = peran berikutnya */
-        dragY = e.clientY; dragMoved = true;
-      }
-    });
-    ["pointerup", "pointercancel"].forEach(function (ev) {
-      pill.addEventListener(ev, function () { dragY = null; });
-    });
     /* Keyboard: panah atas/bawah saat pill fokus */
     pill.addEventListener("keydown", function (e) {
       if (e.key === "ArrowDown" || e.key === "ArrowRight") { e.preventDefault(); cyclePersona(1); }
       if (e.key === "ArrowUp" || e.key === "ArrowLeft") { e.preventDefault(); cyclePersona(-1); }
     });
   }
-  deckRoles.forEach(function (b) {
+  deckRoles.forEach(function (b, idx) {
     b.addEventListener("click", function () { setPersona(b.dataset.setPersona); });
+    b.addEventListener("keydown", function (e) {
+      const n = deckRoles.length;
+      let next = null;
+      if (e.key === "ArrowDown" || e.key === "ArrowRight") next = (idx + 1) % n;
+      else if (e.key === "ArrowUp" || e.key === "ArrowLeft") next = (idx - 1 + n) % n;
+      else if (e.key === "Home") next = 0;
+      else if (e.key === "End") next = n - 1;
+      if (next !== null) {
+        e.preventDefault();
+        setPersona(deckRoles[next].dataset.setPersona);
+        deckRoles[next].focus();
+      }
+    });
   });
 
   /* ================= Reveal (IO + fallback pemeriksa posisi) ================= */
@@ -131,20 +113,6 @@
   }, 350);
   setTimeout(function () { clearInterval(revealSafety); }, 30000);
 
-  /* ================= Skill bars ================= */
-  const skillsEl = document.querySelector(".skills");
-  if (skillsEl) {
-    const fillSkills = function () {
-      skillsEl.querySelectorAll(".bar i").forEach(function (bar) { bar.style.width = bar.dataset.w + "%"; });
-    };
-    if ("IntersectionObserver" in window) {
-      const sIO = new IntersectionObserver(function (es) {
-        es.forEach(function (en) { if (en.isIntersecting) { fillSkills(); sIO.disconnect(); } });
-      }, { threshold: 0.25 });
-      sIO.observe(skillsEl);
-    } else fillSkills();
-    setTimeout(fillSkills, 4000); /* fallback */
-  }
 
   /* ================= Header, progress & scroll velocity ================= */
   const header = document.getElementById("siteHeader");
@@ -237,6 +205,7 @@
     const idx = Array.prototype.indexOf.call(steps, step);
     impactDots.forEach(function (d, i) { d.classList.toggle("is-on", i === idx); });
     impactIcons.forEach(function (ic, i) { ic.classList.toggle("is-on", i === idx); });
+    announce(step.dataset.year + " — " + step.dataset.title);
   }
   if ("IntersectionObserver" in window) {
     const stepIO = new IntersectionObserver(function (entries) {

@@ -16,8 +16,9 @@ Sisi *speaker/public servant* tampil berwibawa namun hangat; sisi
   menampilkan label; titik aktif menandai bagian yang sedang dibaca.
 - **Interactive Persona Pill + Control Deck** di hero — kalimat
   *"Halo, saya Syaif. Seorang [pendengar & teman diskusi / pembicara &
-  pendebat / pelayan publik / perancang visual & web]"* dapat diklik,
-  digulir, atau dipilih dari panel *Control Deck*. Tiap peran mengubah
+  pendebat / pelayan publik / perancang visual & web]"* dapat diklik
+  atau memakai tombol panah, dan dipilih dari panel *Control Deck*
+  (radiogroup dengan navigasi panah). Tiap peran mengubah
   warna aksen halaman — **tetap di dalam palet brand** (Lime untuk Stage,
   Lilac untuk Impact, Paper/Studio terang untuk Studio), bukan warna di
   luar guideline.
@@ -72,6 +73,10 @@ python3 -m http.server 8000
 
 ## Catatan pemeliharaan
 
+- **Slot potret** ada di section Tentang (`.photo-slot`) — ganti isinya
+  dengan `<img src="..." alt="Potret Syaifuddin Sholeh Ts">` bila foto asli siap.
+- **Profil satu halaman** ada di `profil.html` (tautan "Unduh profil satu
+  halaman" di section Connect; tombol cetak menyimpan sebagai PDF).
 - Ganti simbol logo SVG dengan **berkas master** dari kit brand bila
   tersedia (guideline melarang mengetik ulang wordmark secara manual).
 - Verifikasi bahwa akun `@syaifuddinsholehts` masih aktif sebelum
