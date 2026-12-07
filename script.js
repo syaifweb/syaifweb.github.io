@@ -116,6 +116,7 @@
 
   /* ================= Header, progress & scroll velocity ================= */
   const header = document.getElementById("siteHeader");
+  const dockEl = document.getElementById("dock");
   const progressBar = document.getElementById("progressBar");
   const hero = document.getElementById("hero");
   let lastY = window.scrollY, scrollVel = 0;
@@ -125,6 +126,10 @@
     lastY = y;
     const heroBottom = hero ? hero.offsetTop + hero.offsetHeight - 90 : 400;
     header.classList.toggle("is-scrolled", y > heroBottom);
+    if (dockEl && !reduced) {
+      if (scrollVel > 3 && y > 260) dockEl.classList.add("is-hidden");
+      else if (scrollVel < -3) dockEl.classList.remove("is-hidden");
+    }
     const max = document.documentElement.scrollHeight - window.innerHeight;
     progressBar.style.width = (max > 0 ? (y / max) * 100 : 0) + "%";
   }
@@ -215,7 +220,7 @@
   }
 
   /* ================= Dock — spring physics sungguhan ================= */
-  const dock = document.getElementById("dock");
+  const dock = dockEl;
   const dockItems = dock ? Array.prototype.slice.call(dock.querySelectorAll(".dock-item")) : [];
   const dockState = dockItems.map(function () { return { x: 1, v: 0, target: 1 }; });
   let mouseX = -9999, mouseY = -9999, mouseInside = false;
@@ -279,8 +284,9 @@
     });
   }
 
-  /* ================= Bento 3D tilt (halus via lerp, sentuh didukung) ================= */
-  if (!reduced) {
+  /* ================= Bento 3D tilt — khusus pointer halus (mouse);
+     perangkat sentuh tidak diberi efek miring (audit M-04) ================= */
+  if (!reduced && finePointer) {
     document.querySelectorAll(".tilt").forEach(function (card) {
       let trx = 0, try_ = 0, crx = 0, cry = 0, rafId = null;
       function render() {
