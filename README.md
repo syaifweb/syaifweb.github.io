@@ -63,6 +63,25 @@ build step, langsung terbit di GitHub Pages dari root repo. Animasi
 Serif dimuat dari Google Fonts (lisensi OFL) dengan fallback sistem.
 Mendukung `prefers-reduced-motion` dan navigasi keyboard.
 
+## Lapisan interaksi v2
+
+Semua ditulis dalam `script.js` (satu IIFE, tanpa dependensi) dan `styles.css`
+(blok "LAPISAN INTERAKSI v2"). Tanpa JS, halaman tetap terbaca penuh: strip
+angka menjadi geser native, daftar misi tampil sebagai daftar biasa, mini-game
+menampilkan catatan bahwa ia memerlukan JavaScript.
+
+| Fitur | Perilaku | Batas |
+| --- | --- | --- |
+| **Kursor mata** (`.cursor-eyes`) | Sepasang mata mengikuti pointer dengan lag pegas; pupil melihat ke arah kursor, berkedip saat klik, membesar di elemen interaktif, berkeliaran saat pointer diam >3 detik. | Hanya `(hover: hover) and (pointer: fine)`; kursor asli **tetap** ditampilkan; nonaktif pada reduced-motion. |
+| **Ripple & konfeti** (`#fxLayer`) | Lingkaran brand pada setiap klik/ketuk (Forest di latar terang, Lime di latar gelap); konfeti saat misi selesai/easter egg. | `pointer-events: none`; nonaktif pada reduced-motion. |
+| **Strip horizontal** (`#angka`) | Desktop ≥1024px: section menjadi setinggi `travel + 100vh`, panel bergerak horizontal mengikuti gulir vertikal (JS menghitung `--hs-h`). Mobile/tanpa JS/reduced-motion: geser native dengan scroll-snap. | Indikator `01/05` + bar progres; misi "strip" selesai di ≥98%. |
+| **Parallax** (`[data-parallax="speed"]`) | Dekorasi section (` .deco`) dan halo hero bergeser halus mengikuti posisi viewport melalui `--py` (transform saja). | Desktop, bukan reduced-motion; dekorasi disembunyikan di mobile. |
+| **Fade-in varian** (`data-fx="blur|left|zoom"`) | Varian `.reveal` yang sudah ada. | Mengikuti aturan `.js .reveal` yang sama (terlihat tanpa JS). |
+| **Misi jelajah** (`#quest`) | 6 misi: semua bab dikunjungi, keempat peran dicoba, "Lihat semua" dibuka, strip selesai, skor 8+ di game, mode rahasia. Progres disimpan di `localStorage` kunci `syaif.quest.v1`; toast `role="status"` saat misi selesai; lencana "Kolektor" saat 6/6. | Chip progres di kiri bawah hanya di desktop. Hapus kunci `syaif.quest.v1` untuk mengulang. |
+| **Mini-game "Tangkap Sudut Pandang"** (`#main`) | 20 detik, lingkaran muncul & menghilang, skor + rekor (`syaif.game.best.v1`). Orb adalah `<button>` sehingga bisa dimainkan dengan Tab + Enter. | Pada reduced-motion orb tidak melayang dan tidak menghilang (mode statis). |
+| **Easter egg** | Klik logo/wordmark 5× dalam 4 detik, atau kode Konami (↑↑↓↓←→←→ B A) → misi "mode rahasia" + konfeti + mata berputar. | — |
+| **Hover thumbnail** (Studio) | Pratinjau CSS bergerak: miring & membesar, lampu bar berkedip, chip melompat, garis art tumbuh, kilau lime menyapu; item daftar publikasi/arsip bergeser dengan penanda lime. | Semua animasi dimatikan pada reduced-motion. |
+
 ## Menjalankan lokal
 
 ```bash

@@ -19,6 +19,13 @@
 
 <!-- Scroll progress (Control Deck) -->
 <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+<!-- Lapisan efek: ripple & konfeti (pointer-events: none) -->
+<div class="fx-layer" id="fxLayer" aria-hidden="true"></div>
+<!-- Kursor mata — hanya perangkat berpointer halus; kursor asli tetap tampak -->
+<div class="cursor-eyes" id="cursorEyes" aria-hidden="true">
+  <span class="eye"><span class="pupil"></span></span>
+  <span class="eye"><span class="pupil"></span></span>
+</div>
 
 <!-- ============ HEADER ============ -->
 <header class="site-header" id="siteHeader">
@@ -45,11 +52,11 @@
 
   <!-- ============ HERO / PERSONA ============ -->
   <section class="hero" id="hero">
-    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-glow" data-parallax="-0.06" aria-hidden="true"></div>
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <p class="eyebrow reveal"><span class="eyebrow-dot"></span> The Thoughtful Connector — Berpikir jernih. Bergerak berarti.</p>
-        <h1 class="hero-title reveal" style="--i:1">
+        <h1 class="hero-title reveal" data-fx="blur" style="--i:1">
           Halo, saya <span class="wordmark-inline">Syaif</span>.<br>
           Seorang
           <button type="button" class="persona-pill" id="personaPill" aria-label="Ganti peran persona. Klik atau tekan tombol panah untuk mengganti kata dan tema warna." title="Klik untuk ganti peran">
@@ -188,9 +195,58 @@
     </div>
   </section>
 
+  <!-- ============ DALAM ANGKA — STRIP HORIZONTAL ============ -->
+  <section class="hscroll" id="angka" aria-labelledby="angkaTitle">
+    <div class="hscroll-sticky">
+      <div class="wrap hscroll-head">
+        <div>
+          <p class="kicker"><span>#</span> Dalam angka</p>
+          <h2 id="angkaTitle">Sedikit angka,<br><em>banyak</em> cerita di baliknya.</h2>
+        </div>
+        <div class="hs-progress" aria-hidden="true">
+          <span class="hs-count"><b id="hsNow">01</b> / 05</span>
+          <span class="hs-bar"><i id="hsBar"></i></span>
+        </div>
+      </div>
+      <div class="hscroll-track" id="hsTrack" role="region" aria-label="Strip angka sorotan — geser atau gulir untuk melihat semua panel" tabindex="0">
+        <article class="hs-panel p-forest reveal" data-fx="left">
+          <p class="hs-num">22</p>
+          <p class="hs-label">pengalaman kompetisi debat</p>
+          <p class="hs-note">2010–2020 · dari panggung kampus hingga turnamen nasional</p>
+        </article>
+        <article class="hs-panel p-lime reveal" data-fx="left" style="--i:1">
+          <p class="hs-num">4</p>
+          <p class="hs-label">penghargaan yang membentuk cara saya bekerja</p>
+          <ul class="hs-list">
+            <li>Pegawai Terinovatif · 2024</li>
+            <li>Lulusan Terbaik 2 Latsar CPNS · 2022</li>
+            <li>Mahasiswa Terbaik Fishum · 2019</li>
+            <li>Pembicara Terbaik G-Sastrasia · 2018</li>
+          </ul>
+        </article>
+        <article class="hs-panel p-lilac reveal" data-fx="left" style="--i:2">
+          <p class="hs-num">4</p>
+          <p class="hs-label">pilar yang saya bawa ke setiap ruang</p>
+          <div class="hs-chips"><span>Perspektif sosial</span><span>Komunikasi</span><span>Kreativitas digital</span><span>Refleksi pelayanan</span></div>
+        </article>
+        <article class="hs-panel p-paper reveal" data-fx="left" style="--i:3">
+          <p class="hs-num">6</p>
+          <p class="hs-label">inisiatif &amp; jejak studio</p>
+          <p class="hs-note">Sosiografis · Sosiolog Amatir · Ioforia · Ioforia Books · Market Desain · CAN Indonesia</p>
+        </article>
+        <article class="hs-panel p-forest p-quote reveal" data-fx="left" style="--i:4">
+          <p class="hs-quote">“Kunci hidup bahagia adalah tidak bergantung pada satu cara.”</p>
+          <p class="hs-cite">— Motto hidup</p>
+        </article>
+      </div>
+      <div class="wrap"><p class="hs-hint" aria-hidden="true">Geser untuk melihat angka lain →</p></div>
+    </div>
+  </section>
+
   <!-- ============ IMPACT ============ -->
   <section class="section section-forest" id="impact" data-dock="impact">
     <div class="wrap">
+      <span class="deco deco-ring" data-parallax="0.16" aria-hidden="true"></span>
       <header class="sec-head light reveal">
         <p class="kicker"><span>02</span> Impact — Public Serving</p>
         <h2>Pengabdian yang <em>berarti,</em><br>langkah demi langkah.</h2>
@@ -252,6 +308,7 @@
   <!-- ============ STUDIO ============ -->
   <section class="section section-paper" id="studio" data-dock="studio">
     <div class="wrap">
+      <span class="deco deco-grid" data-parallax="0.1" aria-hidden="true"></span>
       <header class="sec-head reveal">
         <p class="kicker"><span>03</span> Studio — Design &amp; Web/App</p>
         <h2>Gagasan yang <em>diwujudkan</em><br>menjadi karya digital.</h2>
@@ -360,6 +417,7 @@
   <!-- ============ TENTANG ============ -->
   <section class="section section-lilac" id="tentang">
     <div class="wrap tentang-grid">
+      <span class="deco deco-blob" data-parallax="-0.1" aria-hidden="true"></span>
       <div class="reveal">
         <p class="kicker"><span>04</span> Tentang</p>
         <h2>Tidak semua hal harus dilihat<br>dari <em>satu sisi.</em></h2>
@@ -384,9 +442,54 @@
     </div>
   </section>
 
+  <!-- ============ RUANG MAIN — MINI-GAME & MISI JELAJAH ============ -->
+  <section class="section section-paper playground" id="main">
+    <div class="wrap play-grid">
+      <div class="reveal">
+        <p class="kicker"><span>★</span> Ruang main</p>
+        <h2>Sudut pandang itu<br>latihan <em>refleks.</em></h2>
+        <p class="sec-lead">Tangkap sebanyak mungkin sudut pandang yang muncul dalam 20 detik. Di luar arena, setiap bagian situs ini juga menyimpan misi kecil — jelajahi dan lengkapi progresnya.</p>
+
+        <div class="quest" id="quest">
+          <div class="quest-head">
+            <span class="quest-title" id="questTitle">Progres jelajah</span>
+            <span class="quest-count"><b id="questDone">0</b> / 6</span>
+          </div>
+          <div class="quest-bar" id="questBar" role="progressbar" aria-labelledby="questTitle" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0"><i></i></div>
+          <ul class="quest-list" id="questList">
+            <li data-quest="tour"><span class="q-check" aria-hidden="true"></span>Menjelajahi semua bab</li>
+            <li data-quest="persona"><span class="q-check" aria-hidden="true"></span>Mencoba keempat peran</li>
+            <li data-quest="more"><span class="q-check" aria-hidden="true"></span>Membuka “Lihat semua”</li>
+            <li data-quest="strip"><span class="q-check" aria-hidden="true"></span>Menyelesaikan strip angka</li>
+            <li data-quest="game"><span class="q-check" aria-hidden="true"></span>Skor 8+ di Tangkap Sudut Pandang</li>
+            <li data-quest="secret" data-secret="1"><span class="q-check" aria-hidden="true"></span><span class="q-label">???</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="game reveal" style="--i:1">
+        <div class="game-hud" aria-live="polite">
+          <div><small>Skor</small><b id="gameScore">0</b></div>
+          <div><small>Waktu</small><b id="gameTime">20</b></div>
+          <div><small>Terbaik</small><b id="gameBest">—</b></div>
+        </div>
+        <div class="game-arena" id="gameArena" aria-label="Arena permainan Tangkap Sudut Pandang">
+          <div class="game-start" id="gameStart">
+            <p class="game-name">Tangkap Sudut Pandang</p>
+            <p>Ketuk lingkaran yang muncul sebelum menghilang. Tiap tangkapan bernilai satu sudut pandang.</p>
+            <button type="button" class="btn btn-lime" id="gameBtn">Mulai main</button>
+            <noscript><p class="game-noscript">Permainan ini memerlukan JavaScript.</p><style>.game-start .btn{display:none}</style></noscript>
+          </div>
+          <p class="game-result" id="gameResult"></p>
+        </div>
+        <p class="game-hint">Penunjuk, sentuhan, atau Tab + Enter pada lingkaran — semuanya bisa.</p>
+      </div>
+    </div>
+  </section>
+
   <!-- ============ CONNECT ============ -->
   <section class="section section-forest connect" id="connect" data-dock="connect">
-    <div class="wrap connect-in reveal">
+    <div class="wrap connect-in reveal" data-fx="zoom">
       <svg class="connect-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
         <path d="M42 16c-1.8-4-6-6.5-10.5-6.5-6.2 0-10.5 4-10.5 9.3 0 4.8 3 7.4 7.8 9.2l6.4 2.4c4.4 1.6 7 4 7 7.8 0 5.4-4.4 9.3-10.7 9.3-5.3 0-9.6-2.7-11.5-7.3" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
         <circle cx="49" cy="47" r="3.6" fill="currentColor"/>
@@ -440,6 +543,13 @@
   </button>
 </nav>
 
+<div class="toast" id="toast" role="status">
+  <span class="t-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  <span></span>
+</div>
+<button type="button" class="quest-chip" id="questChip" aria-label="Progres jelajah: 0 dari 6 — buka ruang main">
+  <span class="quest-chip-dot" aria-hidden="true"></span><span>Jelajah <b id="questChipN">0</b>/6</span>
+</button>
 <p class="sr-only" aria-live="polite" id="liveRegion"></p>
 <script src="script.js"></script>
 </body>
