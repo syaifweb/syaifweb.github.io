@@ -1,6 +1,8 @@
 /* syaif. — Interactive Stage & Control Deck
    Persona pill (klik / panah keyboard) · magnetic dock (spring physics)
-   kinetic type (scroll-velocity) · sticky impact · bento spring + 3D tilt */
+   kinetic type (scroll-velocity) · sticky impact · bento spring + 3D tilt
+   v2: kursor mata · ripple · parallax · strip horizontal · misi jelajah ·
+       mini-game Tangkap Sudut Pandang · easter egg */
 (function () {
   "use strict";
   const html = document.documentElement;
@@ -31,6 +33,7 @@
   };
   const ORDER = ["diskusi", "stage", "impact", "studio"];
   let persona = "stage";
+  const triedPersonas = {};   /* untuk misi "Mencoba keempat peran" */
 
   const pill = document.getElementById("personaPill");
   const pillWord = document.getElementById("personaWord");
@@ -42,6 +45,8 @@
     if (!PERSONAS[key]) return;
     persona = key;
     html.dataset.persona = key;
+    triedPersonas[key] = true;
+    if (ORDER.every(function (k) { return triedPersonas[k]; })) unlock("persona");
     if (pillWord) pillWord.textContent = PERSONAS[key].word;
     if (personaDesc) {
       personaDesc.textContent = PERSONAS[key].desc;
@@ -315,6 +320,408 @@
       card.addEventListener("pointerup", function () { trx = 0; try_ = 0; kick(); });
     });
   }
+
+
+  /* ============================================================
+     LAPISAN INTERAKSI v2
+     ============================================================ */
+
+  /* ---- Toast & konfeti (dipakai misi & easter egg) ---- */
+  const fxLayer = document.getElementById("fxLayer");
+  const toastEl = document.getElementById("toast");
+  let toastTimer = null;
+  function toast(msg) {
+    if (!toastEl) return;
+    const span = toastEl.querySelector("span:last-child");
+    if (span) span.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 3400);
+    announce(msg);
+  }
+  function confetti(x, y, n) {
+    if (!fxLayer || reduced) return;
+    const colors = ["#D6EB78", "#E3DDEF", "#F4F3ED", "#D6EB78"];
+    for (let i = 0; i < (n || 20); i++) {
+      const c = document.createElement("i");
+      c.className = "confetti";
+      c.style.left = x + "px";
+      c.style.top = y + "px";
+      c.style.background = colors[i % colors.length];
+      c.style.setProperty("--dx", (Math.random() * 320 - 160).toFixed(0) + "px");
+      c.style.setProperty("--dy", (80 + Math.random() * 220).toFixed(0) + "px");
+      c.style.setProperty("--rot", (Math.random() * 720 - 360).toFixed(0) + "deg");
+      c.style.setProperty("--dur", (0.9 + Math.random() * 0.7).toFixed(2) + "s");
+      fxLayer.appendChild(c);
+      setTimeout(function () { c.remove(); }, 1700);
+    }
+  }
+
+  /* ---- Misi jelajah (gamifikasi) ---- */
+  const ACH = ["tour", "persona", "more", "strip", "game", "secret"];
+  const QKEY = "syaif.quest.v1";
+  let done = {};
+  try { done = JSON.parse(localStorage.getItem(QKEY) || "{}") || {}; } catch (e) { done = {}; }
+  const questItems = document.querySelectorAll("#questList li");
+  const questBox = document.getElementById("quest");
+  const questDoneEl = document.getElementById("questDone");
+  const questBarEl = document.getElementById("questBar");
+  const questChip = document.getElementById("questChip");
+  const questChipN = document.getElementById("questChipN");
+  const ACH_LABEL = {
+    tour: "Semua bab dikunjungi",
+    persona: "Keempat peran dicoba",
+    more: "\u201cLihat semua\u201d dibuka",
+    strip: "Strip angka diselesaikan",
+    game: "Skor 8+ diraih",
+    secret: "Menemukan mode rahasia"
+  };
+  function renderQuest(animate) {
+    let n = 0;
+    questItems.forEach(function (li) {
+      const on = !!done[li.dataset.quest];
+      li.classList.toggle("is-done", on);
+      if (!on) return;
+      n++;
+      if (animate) { li.classList.remove("is-new"); void li.offsetWidth; li.classList.add("is-new"); }
+      if (li.dataset.quest === "secret") {
+        const label = li.querySelector(".q-label");
+        if (label) label.textContent = ACH_LABEL.secret;
+      }
+    });
+    if (questDoneEl) questDoneEl.textContent = String(n);
+    if (questBarEl) {
+      questBarEl.setAttribute("aria-valuenow", String(n));
+      const fill = questBarEl.firstElementChild;
+      if (fill) fill.style.width = (n / ACH.length * 100) + "%";
+    }
+    if (questChipN) questChipN.textContent = String(n);
+    if (questChip) {
+      questChip.setAttribute("aria-label", "Progres jelajah: " + n + " dari " + ACH.length + " — buka ruang main");
+      questChip.classList.toggle("is-complete", n === ACH.length);
+    }
+    if (questBox) questBox.classList.toggle("is-complete", n === ACH.length);
+  }
+  function unlock(id) {
+    if (!id || done[id]) return;
+    done[id] = Date.now();
+    try { localStorage.setItem(QKEY, JSON.stringify(done)); } catch (e) { /* penyimpanan tidak tersedia */ }
+    renderQuest(true);
+    toast("Misi selesai: " + (ACH_LABEL[id] || id));
+    if (ACH.every(function (k) { return done[k]; })) {
+      setTimeout(function () {
+        toast("Semua misi selesai — lencana Kolektor milikmu.");
+        confetti(window.innerWidth / 2, 110, 48);
+      }, 1400);
+    }
+  }
+  renderQuest(false);
+  if (questChip) {
+    questChip.addEventListener("click", function () {
+      const target = document.getElementById("main");
+      if (target) target.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+    });
+  }
+  /* Misi: semua bab dikunjungi */
+  if ("IntersectionObserver" in window) {
+    const seen = {};
+    const tourIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        seen[en.target.id] = true;
+        if (["stage", "impact", "studio", "tentang", "connect"].every(function (k) { return seen[k]; })) {
+          unlock("tour");
+          tourIO.disconnect();
+        }
+      });
+    }, { rootMargin: "-35% 0px -35% 0px" });
+    ["stage", "impact", "studio", "tentang", "connect"].forEach(function (id) {
+      const el = document.getElementById(id);
+      if (el) tourIO.observe(el);
+    });
+  }
+  /* Misi: “Lihat semua” dibuka */
+  document.querySelectorAll("details.more-box").forEach(function (d) {
+    d.addEventListener("toggle", function () { if (d.open) unlock("more"); });
+  });
+
+  /* ---- Easter egg: logo diklik 5× atau kode Konami ---- */
+  (function secretMode() {
+    let clicks = 0, resetTimer = null;
+    function hit(x, y) {
+      clicks++;
+      clearTimeout(resetTimer);
+      resetTimer = setTimeout(function () { clicks = 0; }, 4000);
+      if (clicks < 5) return;
+      clicks = 0;
+      unlock("secret");
+      const eyes = document.getElementById("cursorEyes");
+      if (eyes && !reduced) { eyes.classList.remove("spin"); void eyes.offsetWidth; eyes.classList.add("spin"); }
+      confetti(x || window.innerWidth / 2, y || 120, 32);
+    }
+    document.querySelectorAll(".brand, .footer-brand .brand-word").forEach(function (el) {
+      el.addEventListener("click", function (e) { hit(e.clientX, e.clientY); });
+    });
+    const KONAMI = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"];
+    let ki = 0;
+    window.addEventListener("keydown", function (e) {
+      if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+      const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+      ki = (k === KONAMI[ki]) ? ki + 1 : (k === KONAMI[0] ? 1 : 0);
+      if (ki === KONAMI.length) {
+        ki = 0;
+        if (!done.secret) hit(window.innerWidth / 2, window.innerHeight / 2);
+      }
+    });
+  })();
+
+  /* ---- Ripple pada klik/ketuk ---- */
+  if (fxLayer && !reduced) {
+    window.addEventListener("pointerdown", function (e) {
+      if (typeof e.button === "number" && e.button !== 0) return;
+      const t = e.target;
+      const dark = t && t.closest && t.closest(".hero, .section-forest, .site-footer, .dock, .game, .hs-panel.p-forest, .p-forest");
+      const r = document.createElement("span");
+      r.className = "ripple" + (dark ? " on-dark" : "");
+      r.style.left = e.clientX + "px";
+      r.style.top = e.clientY + "px";
+      fxLayer.appendChild(r);
+      setTimeout(function () { r.remove(); }, 750);
+    }, { passive: true });
+  }
+
+  /* ---- Kursor mata: mengikuti pointer, pupil melihat ke kursor,
+         berkedip & membesar di elemen interaktif (desktop saja) ---- */
+  (function cursorEyes() {
+    const el = document.getElementById("cursorEyes");
+    if (!el || reduced || !finePointer || !window.matchMedia("(hover: hover)").matches) return;
+    const pupils = el.querySelectorAll(".pupil");
+    const OFF_X = 28, OFF_Y = -10;         /* posisi mata di samping kanan kursor */
+    let mx = -200, my = -200, x = -200, y = -200, tx = -200, ty = -200;
+    let seen = false, lastMove = 0, blinkTimer = null;
+
+    function blink() {
+      el.classList.remove("blink"); void el.offsetWidth; el.classList.add("blink");
+      setTimeout(function () { el.classList.remove("blink"); }, 220);
+    }
+    (function loop(now) {
+      x += (tx - x) * 0.22;
+      y += (ty - y) * 0.22;
+      el.style.transform = "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px,0)";
+      /* Arah pandang: menuju pointer; bila diam lama, mata berkeliaran pelan */
+      let dx, dy;
+      if (now - lastMove > 3200) {
+        dx = Math.sin(now / 700) * 40;
+        dy = Math.cos(now / 900) * 30;
+      } else {
+        dx = mx - (x + 22);
+        dy = my - (y + 10);
+      }
+      const d = Math.hypot(dx, dy) || 1;
+      const amp = Math.min(1, d / 90) * 3.2;
+      const t = "translate(" + (dx / d * amp).toFixed(2) + "px," + (dy / d * amp).toFixed(2) + "px)";
+      pupils.forEach(function (p) { p.style.transform = t; });
+      requestAnimationFrame(loop);
+    })(performance.now());
+
+    window.addEventListener("mousemove", function (e) {
+      mx = e.clientX; my = e.clientY;
+      tx = mx + OFF_X; ty = my + OFF_Y;
+      lastMove = performance.now();
+      if (!seen) { seen = true; x = tx; y = ty; el.style.opacity = "1"; }
+      const t = e.target;
+      const hot = t && t.closest && t.closest("a, button, [role='button'], summary, [role='radio'], label");
+      el.classList.toggle("is-hot", !!hot);
+      const dark = t && t.closest && t.closest(".hero, .section-forest, .site-footer, .dock, .game, .hs-panel.p-forest");
+      el.classList.toggle("is-dark", !!dark);
+    }, { passive: true });
+    document.addEventListener("mouseleave", function () { el.style.opacity = "0"; });
+    document.addEventListener("mouseenter", function () { if (seen) el.style.opacity = "1"; });
+    window.addEventListener("pointerdown", function (e) {
+      if (e.pointerType === "mouse") blink();
+    }, { passive: true });
+    blinkTimer = setInterval(function () { if (Math.random() < 0.4) blink(); }, 3800);
+    void blinkTimer;
+  })();
+
+  /* ---- Parallax dekorasi (transform saja; desktop; bukan reduced-motion) ---- */
+  (function parallax() {
+    const els = Array.prototype.slice.call(document.querySelectorAll("[data-parallax]"));
+    if (!els.length || reduced || !finePointer) return;
+    let vh = window.innerHeight, ticking = false;
+    function update() {
+      ticking = false;
+      els.forEach(function (el) {
+        const r = el.getBoundingClientRect();
+        if (r.bottom < -240 || r.top > vh + 240) return;
+        const speed = parseFloat(el.dataset.parallax) || 0;
+        const current = parseFloat(el.style.getPropertyValue("--py")) || 0;
+        const mid = (r.top - current) + r.height / 2 - vh / 2;
+        el.style.setProperty("--py", (-mid * speed).toFixed(1) + "px");
+      });
+    }
+    function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", function () { vh = window.innerHeight; update(); });
+    update();
+  })();
+
+  /* ---- Strip horizontal "Dalam angka": sticky di desktop (gulir vertikal →
+         gerak horizontal), geser native di mobile / tanpa JS / reduced-motion ---- */
+  (function hscroll() {
+    const section = document.getElementById("angka");
+    const track = document.getElementById("hsTrack");
+    const bar = document.getElementById("hsBar");
+    const counter = document.getElementById("hsNow");
+    if (!section || !track) return;
+    const panels = track.querySelectorAll(".hs-panel");
+    const mqDesk = window.matchMedia("(min-width:1024px)");
+    let sticky = false, travel = 0;
+
+    function measure() {
+      sticky = !reduced && mqDesk.matches;
+      section.classList.toggle("is-sticky", sticky);
+      track.style.transform = "";
+      if (sticky) {
+        const last = panels[panels.length - 1];
+        const padRight = parseFloat(getComputedStyle(track).paddingRight) || 0;
+        const contentW = last.offsetLeft + last.offsetWidth + padRight;
+        travel = Math.max(0, contentW - track.clientWidth);
+        section.style.setProperty("--hs-h", Math.round(travel + window.innerHeight) + "px");
+      } else {
+        travel = 0;
+        section.style.removeProperty("--hs-h");
+      }
+      update();
+    }
+    function update() {
+      let p = 0;
+      if (sticky) {
+        const rect = section.getBoundingClientRect();
+        const total = section.offsetHeight - window.innerHeight;
+        p = total > 0 ? Math.max(0, Math.min(1, -rect.top / total)) : 0;
+        track.style.transform = "translate3d(" + (-p * travel).toFixed(1) + "px,0,0)";
+      } else {
+        const max = track.scrollWidth - track.clientWidth;
+        p = max > 0 ? track.scrollLeft / max : 0;
+      }
+      if (bar) bar.style.width = (p * 100).toFixed(1) + "%";
+      if (counter) {
+        const idx = Math.min(panels.length, Math.round(p * (panels.length - 1)) + 1);
+        counter.textContent = (idx < 10 ? "0" : "") + idx;
+      }
+      if (p > 0.985) unlock("strip");
+    }
+    window.addEventListener("scroll", function () { requestAnimationFrame(update); }, { passive: true });
+    track.addEventListener("scroll", function () { requestAnimationFrame(update); }, { passive: true });
+    window.addEventListener("resize", measure);
+    if (mqDesk.addEventListener) mqDesk.addEventListener("change", measure); else mqDesk.addListener(measure);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+    measure();
+    setTimeout(measure, 700); /* setelah font web termuat & reveal selesai */
+  })();
+
+  /* ---- Mini-game: Tangkap Sudut Pandang (20 detik) ---- */
+  (function miniGame() {
+    const arena = document.getElementById("gameArena");
+    const start = document.getElementById("gameStart");
+    const btn = document.getElementById("gameBtn");
+    const result = document.getElementById("gameResult");
+    const scoreEl = document.getElementById("gameScore");
+    const timeEl = document.getElementById("gameTime");
+    const bestEl = document.getElementById("gameBest");
+    if (!arena || !btn || !start) return;
+    const DURATION = 20, TARGET = 8, GKEY = "syaif.game.best.v1";
+    let best = parseInt(localStorage.getItem(GKEY) || "0", 10) || 0;
+    if (bestEl) bestEl.textContent = best ? String(best) : "—";
+    let running = false, score = 0, tLeft = DURATION, timer = null, spawner = null, orbs = [];
+    const ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="2.6" fill="currentColor"/></svg>';
+    const CLASSES = ["o-lime", "o-lilac", "o-paper"];
+    function rand(min, max) { return min + Math.random() * (max - min); }
+    function alive() { return orbs.filter(function (o) { return !o._gone; }).length; }
+
+    function spawn() {
+      if (!running || alive() >= 6) return;
+      const o = document.createElement("button");
+      o.type = "button";
+      o.className = "orb " + CLASSES[Math.floor(Math.random() * CLASSES.length)];
+      o.setAttribute("aria-label", "Sudut pandang — ketuk untuk menangkap");
+      o.innerHTML = ICON;
+      const aw = arena.clientWidth, ah = arena.clientHeight;
+      o.style.left = rand(42, Math.max(43, aw - 42)) + "px";
+      o.style.top = rand(42, Math.max(43, ah - 42)) + "px";
+      if (!reduced) {
+        o.classList.add("is-drift");
+        o.style.setProperty("--dx0", rand(-14, -4).toFixed(0) + "px");
+        o.style.setProperty("--dy0", rand(-10, 10).toFixed(0) + "px");
+        o.style.setProperty("--dx1", rand(4, 14).toFixed(0) + "px");
+        o.style.setProperty("--dy1", rand(-10, 10).toFixed(0) + "px");
+        o.style.setProperty("--dur", rand(1.8, 3).toFixed(2) + "s");
+        o._t = setTimeout(function () { expire(o); }, rand(1400, 2200));
+      }
+      o.addEventListener("pointerdown", function () { catchOrb(o); });
+      o.addEventListener("click", function () { catchOrb(o); }); /* keyboard: Enter/Spasi */
+      arena.appendChild(o);
+      orbs.push(o);
+    }
+    function catchOrb(o) {
+      if (!running || o._gone) return;
+      o._gone = true;
+      clearTimeout(o._t);
+      score++;
+      if (scoreEl) scoreEl.textContent = String(score);
+      o.classList.add("is-caught");
+      setTimeout(function () { o.remove(); }, 400);
+      arena.classList.remove("is-hit"); void arena.offsetWidth; arena.classList.add("is-hit");
+      if (score >= TARGET) unlock("game");
+    }
+    function expire(o) {
+      if (o._gone) return;
+      o._gone = true;
+      o.classList.add("is-expired");
+      setTimeout(function () { o.remove(); }, 320);
+    }
+    function clearOrbs() {
+      orbs.forEach(function (o) { clearTimeout(o._t); o.remove(); });
+      orbs = [];
+    }
+    function end() {
+      running = false;
+      clearInterval(timer);
+      clearInterval(spawner);
+      clearOrbs();
+      let msg = "Waktu habis — skor " + score + ".";
+      if (score > best) {
+        best = score;
+        try { localStorage.setItem(GKEY, String(best)); } catch (e) { /* abaikan */ }
+        if (bestEl) bestEl.textContent = String(best);
+        msg += " Rekor baru!";
+      }
+      msg += score >= TARGET ? " Refleks tajam — tidak ada sudut pandang yang luput." : " Coba lagi?";
+      if (result) { result.textContent = msg; result.classList.add("show"); }
+      start.classList.remove("is-hidden");
+      btn.textContent = "Main lagi";
+    }
+    function startGame() {
+      running = true;
+      score = 0;
+      tLeft = DURATION;
+      if (scoreEl) scoreEl.textContent = "0";
+      if (timeEl) timeEl.textContent = String(DURATION);
+      if (result) result.classList.remove("show");
+      start.classList.add("is-hidden");
+      spawn();
+      spawn();
+      spawner = setInterval(spawn, reduced ? 650 : 520);
+      timer = setInterval(function () {
+        tLeft -= 0.1;
+        if (tLeft <= 0) { tLeft = 0; if (timeEl) timeEl.textContent = "0"; end(); return; }
+        if (timeEl) timeEl.textContent = String(Math.ceil(tLeft));
+      }, 100);
+    }
+    btn.addEventListener("click", startGame);
+    document.addEventListener("visibilitychange", function () { if (document.hidden && running) end(); });
+  })();
 
   /* ================= Footer year ================= */
   const yearEl = document.getElementById("year");
